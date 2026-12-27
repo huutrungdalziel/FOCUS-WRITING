@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus Writing</title>
+<!--head-->
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<style>
+:root{color-scheme:light;--ink:#1a1f26;--mute:#5a6472;--line:#e1e5ea;--edge:#c5ccd5;--soft:#f5f7f9;--accent:#1857b8;--accent-soft:#eaf1fc;--draft:#0f766e;--draft-soft:#e3f3f1;--check:#7a3fb5;--check-soft:#f3ebfb;--ok:#17713c;--ok-bg:#e8f5ed;--warn:#7a4a00;--warn-bg:#fff2cc;--bad:#b42318;--bad-bg:#fdecea;--pad:clamp(12px,2vw,28px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Arial,"Liberation Sans",sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+h1{font-size:20px;line-height:1.25;margin:0;overflow-wrap:anywhere}h2{font-size:15px;line-height:1.3;margin:0}p{margin:0}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid var(--edge);border-radius:8px;background:#fff;cursor:pointer;white-space:nowrap;transition:background-color .12s,border-color .12s}
+button:hover{background:var(--soft)}button:active{background:#e9edf2}
+button:disabled{opacity:.42;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}button.main:hover{background:#124794}
+button.ic{padding:0;width:36px;border-color:transparent;background:none}button.ic:hover{background:#edf0f4}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+button.red{color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input:not([type=radio],[type=checkbox],[type=range]),select,textarea{width:100%;min-height:38px;padding:7px 11px;border:1px solid var(--edge);border-radius:8px;background:#fff}
+input[type=checkbox],input[type=radio]{width:17px;height:17px;margin:0;flex:none;accent-color:var(--accent)}
+input[type=range]{accent-color:var(--accent)}
+label,.lab{font-weight:700;font-size:14px}
+.hint{color:var(--mute);font-size:13px;font-weight:400}.err{color:var(--bad);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grow{flex:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){body{font-size:16px}button{min-height:40px}button.ic{width:40px}input:not([type=radio],[type=checkbox],[type=range]),select,textarea{min-height:44px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden><defs>
+<symbol id="i-pen" viewBox="0 0 20 20"><path d="M12.500 4.500l3 3L7 16H4v-3zM11 16h5"/></symbol>
+<symbol id="i-box" viewBox="0 0 20 20"><path d="M3 4h14v4H3zM4.500 8v8h11V8M8 11.500h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol>
+<symbol id="i-q" viewBox="0 0 20 20"><path d="M3 4h14v12H3zM10 4v12M5.500 8H7.500M5.500 11H7.500"/></symbol>
+<symbol id="i-note" viewBox="0 0 20 20"><path d="M4 3h12v9l-4 5H4zM16 12h-4v5M7 7h6M7 10h4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 20 20"><path d="M7 4L3.500 7.500 7 11M4 7.500h7.500a4.250 4.250 0 0 1 0 8.500H8"/></symbol>
+<symbol id="i-redo" viewBox="0 0 20 20"><path d="M13 4l3.500 3.500L13 11M16 7.500H8.500a4.250 4.250 0 0 0 0 8.500H12"/></symbol>
+<symbol id="i-size" viewBox="0 0 20 20"><path d="M2.500 16L7 4.500 11.500 16M4.200 12h5.600M13 16l2.500-6.500L18 16M13.900 14h3.200"/></symbol>
+<symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+<symbol id="i-link" viewBox="0 0 20 20"><path d="M8 12a3.500 3.500 0 0 0 5 0l3-3a3.500 3.500 0 0 0-5-5l-1 1M12 8a3.500 3.500 0 0 0-5 0l-3 3a3.500 3.500 0 0 0 5 5l1-1"/></symbol>
+<symbol id="i-people" viewBox="0 0 20 20"><path d="M7.500 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2.400-5 5.500-5s5.500 2 5.500 5M13 3.500a3 3 0 0 1 0 5M15 12.500c1.900.7 3 2.300 3 4.500"/></symbol>
+<symbol id="i-img" viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 13.500l4-4 3.500 3.500 2.500-2.500 4 4"/><circle cx="13" cy="7.500" r="1.200"/></symbol>
+<symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.500 8-5.500S18 10 18 10s-3 5.500-8 5.500S2 10 2 10Z"/><circle cx="10" cy="10" r="2.300"/></symbol>
+<symbol id="i-left" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></symbol><symbol id="i-right" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></symbol>
+<symbol id="i-turn" viewBox="0 0 20 20"><path d="M15.500 11.500A5.750 5.750 0 1 1 14 6.200M14.500 3v3.500H11"/></symbol>
+<symbol id="i-swap" viewBox="0 0 20 20"><path d="M4 7h11l-3-3M16 13H5l3 3"/></symbol>
+<symbol id="i-bin" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.500 6l.7 10h7.600l.7-10M8.500 9v4.500M11.500 9v4.500"/></symbol>
+<symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.500v11M4.500 10h11"/></symbol><symbol id="i-minus" viewBox="0 0 20 20"><path d="M4.500 10h11"/></symbol>
+<symbol id="i-fit" viewBox="0 0 20 20"><path d="M3.500 7.500v-4h4M16.500 7.500v-4h-4M3.500 12.500v4h4M16.500 12.500v4h-4"/></symbol>
+<symbol id="i-full" viewBox="0 0 20 20"><path d="M11.500 3.500h5v5M16.500 3.500L11 9M8.500 16.500h-5v-5M3.500 16.500L9 11"/></symbol>
+<symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3v10M6 9.500l4 4 4-4M4 16.500h12"/></symbol><symbol id="i-up" viewBox="0 0 20 20"><path d="M10 13.500V3.500M6 7l4-4 4 4M4 16.500h12"/></symbol>
+<symbol id="i-again" viewBox="0 0 20 20"><path d="M4.500 8.500A5.750 5.750 0 1 1 4.300 12M4 4.500v4h4"/></symbol>
+<symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4.500v11M13 4.500v11"/></symbol>
+</defs></svg>
+<style>
+#banner{background:var(--bad-bg);color:var(--bad);padding:8px var(--pad);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;flex:none}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+#nav{display:flex;align-items:center;gap:6px;height:48px;border-bottom:1px solid var(--line);padding:0 var(--pad);flex:none}
+#nav strong{font-size:16px;margin-right:18px;white-space:nowrap}
+#nav nav{display:flex;height:100%}
+#nav nav button{height:100%;border:0;border-radius:0;background:none;color:var(--mute);box-shadow:none}
+#nav nav button:hover{color:var(--ink)}
+#nav nav button[aria-current=page]{color:var(--accent);font-weight:700;box-shadow:inset 0 -2px var(--accent)}
+.net,.status{font-size:13px;color:var(--mute);white-space:nowrap}
+.net::before,.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f8a4c;margin-right:6px;vertical-align:1px}
+.net[data-s=OFFLINE]::before,.status[data-s=idle]::before{background:#9aa3ae}
+.status{min-width:64px}.status[data-s=idle]{visibility:hidden}.status[data-s=saving]::before{background:#d69a1c}
+.status[data-s=error]{color:var(--bad);font-weight:700}.status[data-s=error]::before{background:var(--bad)}
+.page{flex:1;overflow:auto;padding:18px var(--pad) 28px;width:100%}.page>*{max-width:1440px;margin-inline:auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+#v-load,#v-wait{display:grid;place-content:center;justify-items:center;text-align:center;gap:14px}
+#v-load::before{content:"";width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:860px){#nav .wide{display:none}#nav strong{margin-right:6px}}
+@media(max-width:700px){#nav{padding:0 6px}#nav strong{display:none}#nav nav button{padding:0 9px}#nav .net[data-s=ONLINE]{font-size:0}#nav .wide{display:none}}
+</style>
+<div id="app">
+<div id="banner" role="alert" hidden><span id="bannerText"></span><button id="bannerCopy" hidden>Copy my writing</button></div>
+<header id="nav" hidden>
+  <strong>Focus Writing</strong>
+  <nav aria-label="Main">
+    <button data-go="setup"><svg class="i"><use href="#i-pen"/></svg><span>New<span class="wide"> Writing</span></span></button><button data-go="archive"><svg class="i"><use href="#i-box"/></svg>Archive</button><button data-go="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</button>
+  </nav>
+  <span class="grow"></span><span class="net" role="status"></span>
+</header>
+
+<main id="v-load" class="page"><p class="hint">Opening Focus Writing…</p></main>
+<main id="v-wait" class="page" hidden>
+  <h1>Focus Writing is open in another tab</h1>
+  <p style="max-width:56ch">Only one tab can write at a time, so that two copies never overwrite each other. Return to the other tab, or continue here with the latest saved work.</p>
+  <button class="main" id="takeOver">Use this tab</button>
+</main>
+
+<style>
+#v-setup{padding:0;overflow:hidden;display:flex}
+#form{flex:1;max-width:none;margin:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(340px,430px) minmax(0,1fr);grid-template-areas:"set q" "go q"}
+#set{grid-area:set;overflow:auto;padding:18px var(--pad) 12px;border-right:1px solid var(--line)}
+#go{grid-area:go;padding:12px var(--pad) 16px;border-right:1px solid var(--line);border-top:1px solid var(--line);background:#fff}
+#ask-q{grid-area:q;display:flex;flex-direction:column;overflow:auto;padding:14px var(--pad) 16px}
+.field{display:grid;gap:5px;margin-bottom:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.num{display:flex;gap:6px;align-items:center}.num input{width:84px!important;flex:none}.num button{padding:0 11px}
+#more{border-top:1px solid var(--line);padding-top:4px}#more summary,.fold summary{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .12s;margin:0 3px;flex:none}details[open]>summary::before{transform:rotate(45deg)}
+#moreNow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#more[open] #moreNow{display:none}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px}
+.opt{display:flex;gap:8px 16px;flex-wrap:wrap}.opt label,.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;min-height:30px;cursor:pointer}
+#plan{margin-bottom:10px;font-size:13px;font-weight:700}
+#planBar{display:flex;gap:2px;height:6px;margin-bottom:7px}#planBar i{border-radius:3px;background:var(--draft)}#planBar i+i{background:var(--accent)}#planBar i+i+i{background:var(--check)}
+.num.tight{gap:5px}.num.tight input{width:68px!important}.num.tight button{padding:0 8px}
+#start{min-height:44px;flex:1;font-size:16px}
+#qText{flex:1 1 200px;min-height:160px;resize:none;line-height:1.6;padding:12px 14px;font-size:16px;margin-top:8px}
+#drop{border-radius:8px}#drop.over{outline:2px dashed var(--accent);outline-offset:4px;background:var(--accent-soft)}
+#thumbs{display:flex;gap:10px;overflow-x:auto;flex:none}#thumbs:not(:empty){margin-top:12px;padding-bottom:4px}
+#thumbs figure{margin:0;width:176px;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:grab}
+#thumbs figure.to{outline:2px solid var(--accent);outline-offset:-2px}#thumbs figure.drag{opacity:.4}
+#thumbs img{display:block;width:100%;height:104px;object-fit:contain;background:var(--soft)}
+#thumbs figcaption{padding:5px 9px 0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#thumbs .ctl{display:flex;justify-content:space-between;padding:2px 3px 3px}#thumbs button{width:32px;min-height:32px}
+@media(max-width:900px){#v-setup{overflow:auto;display:block}#form{display:block}#set,#go{border-right:0}#set{padding-bottom:0;overflow:visible}#ask-q{overflow:visible;padding-top:4px}#qText{min-height:190px}#go{position:sticky;bottom:0;z-index:1}}
+@media(max-width:700px){#drop{flex-wrap:nowrap;gap:2px}#drop .status{min-width:0;font-size:0}#pick{padding:0 9px}#go{padding:9px var(--pad)}#plan{margin-bottom:7px}}
+</style>
+<main id="v-setup" class="page" hidden>
+  <h1 class="vh">New writing</h1>
+  <form id="form" novalidate>
+    <div id="set">
+      <div class="two">
+        <div class="field"><label for="name">Writer's name</label>
+          <input id="name" autocomplete="off" maxlength="120" aria-describedby="nameErr" required><span class="err" id="nameErr" hidden>Enter the writer's name to start.</span></div>
+        <div class="field"><label for="title">Task title <span class="hint">(optional)</span></label>
+          <input id="title" autocomplete="off" maxlength="200"></div>
+      </div>
+      <div class="field"><label for="dur">Total writing time in minutes</label>
+        <div class="num tight"><input id="dur" type="number" min="2" max="600" step="1" inputmode="numeric" aria-describedby="durErr" required>
+        <button type="button" data-min="10">10</button><button type="button" data-min="15">15</button><button type="button" data-min="20">20</button><button type="button" data-min="30">30</button><button type="button" data-min="40">40</button><button type="button" data-min="60">60</button></div>
+        <span class="err" id="durErr" hidden>Enter a whole number from 2 to 600.</span></div>
+      <div class="two">
+        <div class="field"><label for="draft">Draft preparation</label>
+        <div class="row"><select id="draft" style="flex:1 1 150px" aria-describedby="draftErr"><option value="0">No draft phase</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="custom">Custom</option></select>
+        <span class="num" id="draftBox" hidden><input id="draftN" type="number" min="1" max="598" step="1" inputmode="numeric" aria-label="Draft preparation minutes">minutes</span></div></div>
+        <div class="field"><label for="check">Error check</label>
+          <select id="check" aria-describedby="draftErr"><option value="0">No check phase</option><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option></select></div>
+      </div>
+      <span class="err" id="draftErr" style="display:block;margin:-8px 0 14px" hidden>Draft and error check together must leave at least 1 whole minute for final writing.</span>
+      <div class="field"><label for="minW">Minimum word count</label>
+        <div class="num"><input id="minW" type="number" min="1" max="20000" step="1" inputmode="numeric" aria-describedby="minWErr" required>
+        <button type="button" data-words="150" title="IELTS Writing Task 1">150 <span class="hint">Task 1</span></button><button type="button" data-words="250" title="IELTS Writing Task 2">250 <span class="hint">Task 2</span></button></div>
+        <span class="err" id="minWErr" hidden>Enter a whole number from 1 to 20,000.</span></div>
+      <details id="more"><summary>More options<span id="moreNow" class="hint"></span></summary>
+        <fieldset><legend class="lab">Timer</legend><div class="opt">
+          <label title="The countdown can't be paused or reset"><input type="radio" name="mode" id="modeExam" value="exam" checked>Exam, no pausing</label>
+          <label title="Pause, Resume and Reset are available"><input type="radio" name="mode" id="modePractice" value="practice">Practice, can pause</label></div></fieldset>
+        <fieldset><legend class="lab">Reminders before time runs out</legend>
+          <div class="opt"><label><input type="checkbox" id="rem10" value="10">10 min</label><label><input type="checkbox" id="rem5" value="5">5 min</label><label><input type="checkbox" id="rem1" value="1">1 min</label><label><input type="checkbox" id="rem0" value="0">No reminder</label></div></fieldset>
+        <div class="field"><label for="maxW">Maximum word count <span class="hint">(optional)</span></label>
+          <div class="num"><input id="maxW" type="number" min="1" max="20000" step="1" inputmode="numeric" aria-describedby="maxWErr"></div>
+          <span class="err" id="maxWErr" hidden>Enter a whole number that is not below the minimum, or leave this empty.</span></div>
+        <label class="chk"><input type="checkbox" id="early">Students can submit early</label>
+      </details>
+    </div>
+    <div id="ask-q">
+      <div class="top" id="drop"><label for="qText">Writing question</label><span class="grow"></span><span class="status" id="draftStatus" data-s="idle" role="status">Saved</span>
+        <button type="button" id="pick" title="Or paste with Ctrl/Cmd + V, or drop files here. PNG, JPG or WEBP."><svg class="i"><use href="#i-img"/></svg>Add images</button><button type="button" class="ic" id="preview" title="Preview question" aria-label="Preview question"><svg class="i"><use href="#i-eye"/></svg></button><button type="button" class="ic" id="clear" title="Clear form" aria-label="Clear form"><svg class="i"><use href="#i-bin"/></svg></button>
+        <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden><input id="fileOne" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden></div>
+      <textarea id="qText" placeholder="Type or paste the question here. You can also paste or drop images."></textarea>
+      <span class="err" id="imgErr" role="alert" hidden></span>
+      <div id="thumbs"></div>
+    </div>
+    <div id="go"><div id="plan"><div id="planBar" aria-hidden="true"><i></i><i></i><i></i></div><p id="planT"></p></div>
+      <div class="row"><button class="main" id="start">Start writing</button></div></div>
+  </form>
+</main>
+
+<style>
+#v-write{flex:1;min-height:0;display:flex;flex-direction:column}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:16px;padding:0 var(--pad);height:54px;flex:none}
+#bar h1{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wName{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#clock{display:flex;align-items:center;gap:12px;padding:3px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+#clockT{font-size:28px;line-height:1.2;font-weight:700}#side{display:grid}#clockL{font-size:13px;line-height:1.25;max-width:118px}#phase{justify-self:start;font-size:12px;line-height:17px;padding:0 7px;border-radius:5px;background:var(--accent);color:#fff;white-space:nowrap}.drafting #phase{background:var(--draft)}.checking #phase{background:var(--check)}.checking #clock:not(.last,.paused){background:var(--check-soft)}.drafting #clock:not(.low,.paused){background:var(--draft-soft)}#phase:not([hidden])+#clockL{max-width:none;white-space:nowrap}
+#clock.low{background:var(--warn-bg);color:var(--warn)}#clock.last{background:var(--bad);color:#fff}#clock.paused{background:var(--soft);color:var(--mute)}
+#tools{justify-content:flex-end;flex-wrap:nowrap;gap:4px}#tools .status{margin-right:6px}#submit{margin-left:6px}
+#bar .net:not([data-s=OFFLINE]){display:none}#bar .net{margin-right:8px}
+#tBar{height:5px!important}#tBar,#wBar{height:3px;background:#e8ecf1;flex:none}#tBar{background:linear-gradient(90deg,#bfe0db var(--dr,0%),#e8ecf1 0 var(--ck,100%),#dcc8f0 0)}
+#tBar i,#wBar i{display:block;height:100%;width:0;background:#8c97a5}#tBar.phased i{background:var(--accent)}.drafting #tBar.phased i{background:var(--draft)}.checking #tBar.phased i{background:var(--check)}#wBar i{background:var(--accent);transition:width .15s}#wBar.met i{background:#1f8a4c}#wBar.over i{background:#d69a1c}
+#notice{background:var(--warn-bg);color:var(--warn);padding:6px var(--pad);font-size:14px;flex:none}
+#remind{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;padding:8px var(--pad);background:#ffe08a;color:#4a2d00}
+#remind strong{font-size:16px}#remind.final{background:var(--bad);color:#fff}#remind button{background:none;border-color:currentColor}
+#tabs{display:none}
+#desk{flex:1;min-height:0;display:flex;border-top:1px solid var(--line)}
+#desk>section,#desk>aside{display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 8px 3px 18px;min-height:43px;flex:none}
+.ph .row{flex:none;flex-wrap:nowrap;gap:2px}
+#qPane{width:var(--q,40%);flex:none}
+#split{flex:none;width:7px;cursor:col-resize;background:var(--soft);border-inline:1px solid var(--line);touch-action:none}#split:hover,#split:focus-visible{background:#cfdcf2}
+#ePane{flex:1 1 0}
+#count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-variant-numeric:tabular-nums}#count b{font-size:15px}#count span{font-size:13px;color:var(--mute)}
+#count.met span{color:var(--ok)}#count.over span{color:var(--warn)}
+#sPane{width:clamp(240px,24%,360px);flex:none;border-left:1px solid var(--line);background:#fafbfc}
+#desk textarea{flex:1;min-height:0;width:100%;border:0;border-radius:0;resize:none;outline:0;line-height:1.7;background:transparent;font-size:var(--size,18px);padding:14px max(18px,calc(50% - 410px)) 72px}
+#desk #scratch{font-size:15px;line-height:1.6;padding:8px 18px 24px}
+#sPane{display:flex;flex-direction:column;min-height:0}#sHead{display:flex;align-items:baseline;gap:10px}#sHead span{white-space:nowrap}
+.drafting #desk #sPane{flex:1 1 0;width:auto;height:auto;border:0;background:#fff}.drafting #desk #scratch{font-size:var(--size,18px);line-height:1.7;padding:14px max(18px,calc(50% - 410px)) 72px}
+#desk #sPane.ref{flex:0 0 42%;width:auto;height:auto;border-left:0;border-top:1px solid var(--line)}#desk #sPane.ref.shut{flex:0 0 auto}#sPane.ref.shut textarea{display:none}#sPane.ref .ph{cursor:pointer}#sPane.ref #hideS .i{transform:rotate(90deg)}#sPane.ref.shut #hideS .i{transform:rotate(-90deg)}
+#dWait{display:grid;flex:1;place-content:center;text-align:center;gap:8px;padding:24px;max-width:none}
+#desk textarea:read-only{color:#4b535e;background:var(--soft)}
+.qt{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:12px 18px;line-height:1.6;font-size:16px;margin:0}
+.qBody{flex:1;min-height:0;display:flex;flex-direction:column}.qBody .qt{flex:0 1 auto}.qBody.both .qt{max-height:45%}
+.vw{flex:1;min-height:0;display:flex;flex-direction:column}
+.vt{display:flex;gap:2px;overflow-x:auto;align-items:center;padding:3px 10px;border-block:1px solid var(--line);flex:none}
+.vt output{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.vt .t{font-size:13px;font-weight:700}
+.vt .pg{margin-left:auto;display:flex;align-items:center;font-size:13px;white-space:nowrap}
+.vs{flex:1;min-height:90px;overflow:auto;background:var(--soft);display:grid;cursor:grab;overscroll-behavior:contain}.vs.pan{cursor:grabbing}
+.vs img{display:block;margin:auto;max-width:none;background:#fff;user-select:none;-webkit-user-drag:none}
+@media(max-width:1180px){#share .t,#pause .t{display:none}#share,#pause{padding:0;width:36px;border-color:transparent}}
+@media(max-width:1000px){
+ #desk{flex-direction:column}#split{display:none}
+ #qPane{width:100%;height:36%;border-bottom:1px solid var(--line)}#qPane .qBody.both{flex-direction:row}#qPane .qBody.both .qt{max-height:none;width:44%;border-right:1px solid var(--line)}#qPane .vt{border-top:0}
+ #sPane{width:100%;height:24%;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:700px){
+ #bar{grid-template-columns:auto minmax(0,1fr);gap:4px;height:52px;padding:0 10px}#bar>div:first-child,#tQ,#tS{display:none}
+ #clock{padding:3px 6px;gap:8px}#clockT{font-size:23px}#clockL{font-size:12px;max-width:96px}#phase{font-size:11px;line-height:15px;padding:0 5px}#tools .status{min-width:0;margin-right:2px;font-size:12px}#submit{padding:0 12px}
+ #tabs{display:flex;flex:none;border-top:1px solid var(--line)}#tabs button{flex:1;border:0;border-radius:0;background:none;color:var(--mute);min-height:42px}#tabs button[aria-selected=true]{color:var(--accent);font-weight:700;box-shadow:inset 0 -2px var(--accent)}
+ #desk>section,#desk>aside{flex:1!important;height:auto!important;border:0!important}#dWait{width:auto}#qPane .qBody.both{flex-direction:column}#qPane .qBody.both .qt{width:auto;max-height:42%;border:0}#qPane .vt{border-top:1px solid var(--line)}
+ #desk textarea{padding:10px 14px 48px}.ph{padding-left:14px}#hideS{display:none}
+}
+@media(max-width:400px){#nav nav .i{display:none}#bar{padding:0 6px}#clock{padding:3px 4px;gap:6px}#clockT{font-size:20px}#clockL{font-size:11px;max-width:74px}#clock.paused #clockL{display:none}#tools{gap:0}#tools .status:not([data-s=error]){font-size:0}#tools button.ic,#share,#pause{width:36px}#submit{margin-left:2px;padding:0 9px;font-size:14px}#reset{padding:0 8px;font-size:14px}.num button{padding:0 8px}.num.tight{gap:3px}.num.tight input{width:58px!important}.num.tight button{padding:0 6px}.vt{padding:3px 4px;gap:0}.vt button.ic{width:34px}.vt output{min-width:40px}}
+/* Draft phase: the whole question, every image included, in one scroll beside the notes, or above them on narrow screens. */
+.all{display:none}.drafting .all{display:grid;gap:14px;padding:4px 18px 20px}.all button{display:block;height:auto;width:100%;padding:0;border-color:var(--line);overflow:hidden;cursor:zoom-in}.all img{display:block;width:100%;height:auto}
+.drafting #qPane{width:var(--q,48%)}.drafting #qPane .qBody{display:block;overflow:auto}.drafting #qPane .vw,.drafting #tabs{display:none}.drafting #qPane .qBody .qt{max-height:none;width:auto;overflow:visible;border:0}
+@media(max-width:1000px){.drafting #desk{display:block;overflow:auto}.drafting #desk>#qPane{width:auto;height:auto!important;border-bottom:1px solid var(--line)!important}.drafting #qPane .qBody{overflow:visible}.drafting #desk #scratch{flex:none;height:max(260px,52dvh)}.drafting #desk #sPane{position:sticky;bottom:calc(-1*max(260px,52dvh));z-index:1;border-top:1px solid var(--line)!important}.drafting #sPane .ph{cursor:pointer}}
+</style>
+<main id="v-write" hidden>
+  <div id="bar">
+    <div><h1 id="wTitle"></h1><div id="wName"></div></div>
+    <div id="clock" role="timer"><span id="clockT">00:00</span><span id="side"><b id="phase" hidden></b><span id="clockL">remaining</span></span></div>
+    <div class="row" id="tools">
+      <span class="net"></span><span class="status" id="status" data-s="saved">Saved</span>
+      <button id="pause" hidden><svg class="i"><use href="#i-pause"/></svg><span class="t">Pause</span></button><button class="ic" id="reset" title="Reset or restart" aria-label="Reset or restart" hidden><svg class="i"><use href="#i-again"/></svg></button>
+      <button class="ic" id="tQ" aria-pressed="true" title="Show or hide the question" aria-label="Question"><svg class="i"><use href="#i-q"/></svg></button><button class="ic" id="tS" aria-pressed="false" title="Show or hide the scratchpad" aria-label="Scratchpad"><svg class="i"><use href="#i-note"/></svg></button><button class="main" id="submit">SUBMIT</button>
+    </div>
+  </div>
+  <div id="tBar" aria-hidden="true"><i></i></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="remind" role="alert" hidden><div><strong id="remH"></strong><p id="remP"></p></div><button id="remX">Dismiss</button></div>
+  <div id="tabs" role="tablist"><button role="tab" data-tab="q">Question</button><button role="tab" data-tab="e">Writing</button><button role="tab" data-tab="s">Scratchpad</button></div>
+  <div id="desk">
+    <section id="qPane" aria-label="Question"><div class="qBody" id="qBody"></div></section>
+    <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize question panel" tabindex="0"></div>
+    <section id="ePane" aria-label="Writing"><div class="ph"><div id="count"><b id="words"></b><span id="wordNote"></span></div><div class="row"><button class="ic" id="undo" title="Undo, Ctrl/Cmd + Z" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button><button class="ic" id="redo" title="Redo, Ctrl/Cmd + Shift + Z" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button><button class="ic" id="tSize" title="Change text size" aria-label="Change text size"><svg class="i"><use href="#i-size"/></svg></button></div></div>
+      <div id="wBar" role="progressbar" aria-label="Progress to the minimum word count" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <textarea id="text" aria-label="Your writing" placeholder="Start writing here." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea></section>
+    <section id="dWait" hidden><h2>Draft Preparation</h2><p class="hint">The draft notes are private to the session owner. Final Writing opens here automatically.</p></section>
+    <aside id="sPane" aria-label="Scratchpad" hidden><div class="ph"><div id="sHead"><h2>Scratchpad</h2><span id="sCount" class="hint"></span></div><div class="row" id="sTools"><button class="ic" id="hideS" title="Hide scratchpad" aria-label="Hide scratchpad"><svg class="i"><use href="#i-x"/></svg></button></div></div>
+      <textarea id="scratch" aria-label="Scratchpad notes" placeholder="Notes and plans. Not counted and not part of your answer." spellcheck="false" autocomplete="off"></textarea></aside>
+  </div>
+</main>
+
+<style>
+#fFind{flex:1 1 240px;width:auto}#fSort{width:auto}
+#bkMsg:not(:empty){margin-top:8px}
+#list{list-style:none;margin:12px auto 0;padding:0}
+#list button{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) 190px 130px 110px 96px;gap:16px;justify-content:stretch;text-align:left;padding:6px 8px;white-space:normal;overflow-wrap:anywhere}
+#list b{font-size:15px}#empty{padding:12vh 8px;text-align:center;color:var(--mute)}
+.tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:700;background:var(--ok-bg);color:var(--ok);white-space:nowrap}.tag.INVALID{background:var(--bad);color:#fff}.tag.NONE{background:var(--soft);color:var(--mute)}
+#facts{margin-top:4px;color:var(--mute);font-size:14px}
+.fold{border-top:1px solid var(--line);margin-top:12px}.fold:last-child{margin-top:0}
+#meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px;margin:4px 0 12px}#meta dt{font-size:13px;color:var(--mute)}#meta dd{margin:0;overflow-wrap:anywhere}
+#pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+#pair .ph,.fold .ph{padding:3px 0}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;line-height:1.7;font-size:16px}
+#rq .qt{padding:0 0 12px;overflow:visible}#rq .qBody.both .qt{max-height:none}#rq .vw{flex:none;height:min(56vh,480px);border:1px solid var(--line);border-radius:8px;overflow:hidden}#rq .vt{border-top:0}
+
+#rAlert{margin-top:10px;padding:8px 14px;border-radius:8px;background:var(--bad-bg);color:var(--bad)}
+#v-settings .set{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:4px 24px;align-items:center;max-width:760px;padding:11px 0;border-bottom:1px solid var(--line)}#v-settings .set .hint{display:block}#v-settings .top{max-width:760px}
+dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:calc(100% - 24px);color:var(--ink);box-shadow:0 12px 48px #0f172a40}
+dialog::backdrop{background:#1a1f2673}
+dialog h2{font-size:20px;margin-bottom:8px}dialog>.row{margin-top:18px}
+#askX{white-space:pre-line;margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
+#doneT{font-weight:700;font-size:13px;color:var(--mute)}
+#doneW{margin:12px 0;padding:10px 14px;border-radius:8px;background:var(--ok-bg);font-size:16px;line-height:1.6}
+.invalid #doneH{color:var(--bad)}.invalid #doneW{background:var(--bad-bg)}.invalid #doneW p:last-child{font-weight:700;color:var(--bad)}
+#dl{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;font-size:14px}#dl div{flex:1}#dl[data-s=bad]{background:var(--bad-bg);padding:10px 14px;border-radius:8px}#dlF{font-size:13px;color:var(--mute)}
+#doneL,#doneInfo{margin-top:8px}
+#prev{width:min(960px,calc(100vw - 24px));height:min(860px,calc(100% - 24px));max-height:none;padding:0;overflow:hidden}
+#prev[open],#full[open]{display:flex;flex-direction:column}#prev .ph h2,#full .ph h2{margin:0;font-size:15px}
+#full{width:100vw;max-width:none;height:100%;max-height:none;margin:0;padding:0;border-radius:0}#fullBox{flex:1;min-height:0;display:flex}
+#fullClock{font-weight:700;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:6px}#fullClock.low{background:var(--warn-bg);color:var(--warn)}#fullClock.last{background:var(--bad);color:#fff}
+@media(max-width:900px){#list button{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 4px}#list .how{display:none}#list span:last-child{order:1;justify-self:end}#list b{order:0}#list span:nth-child(2){order:2}#list span:nth-child(4){order:3;justify-self:end}#list span:nth-child(3){order:4}#pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#v-settings .set{grid-template-columns:minmax(0,1fr) minmax(0,130px)}#v-settings .set.wide{grid-template-columns:minmax(0,1fr)}dialog{padding:18px}dialog>.row button{flex:1 1 auto}#dl{flex-direction:column;align-items:stretch}#rSave .t,#again .t,#bkOut .t,#bkIn .t{display:none}#rSave,#again,#bkOut,#bkIn{padding:0;width:42px}#rTitle{order:9;flex-basis:100%}}
+</style>
+<main id="v-archive" class="page" hidden>
+  <h1 class="vh">Archive</h1>
+  <div class="top"><input id="fFind" type="search" autocomplete="off" placeholder="Search by writer or task title" aria-label="Search by writer or task title"><select id="fSort" aria-label="Sort by date"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+    <button id="bkOut" title="Save every submission to one file" aria-label="Back up all"><svg class="i"><use href="#i-down"/></svg><span class="t">Back up all</span></button><button id="bkIn" title="Add submissions from a backup file" aria-label="Restore backup"><svg class="i"><use href="#i-up"/></svg><span class="t">Restore backup</span></button><input id="bkFile" type="file" accept=".json,application/json" hidden></div>
+  <p id="bkMsg" class="hint" role="status"></p>
+  <ul id="list"></ul><div id="empty" hidden><p id="emptyT"></p><button class="main" id="emptyB" style="margin-top:14px">Start writing</button></div>
+</main>
+
+<main id="v-review" class="page" hidden>
+  <div class="top"><button class="ic" id="back" title="Back to archive" aria-label="Back to archive"><svg class="i"><use href="#i-left"/></svg></button><h1 id="rTitle"></h1><span id="rTag"></span><span class="grow"></span><span class="hint" id="rDl" role="status"></span>
+    <button id="again" title="Start a new task with the same question and settings" aria-label="Write again"><svg class="i"><use href="#i-again"/></svg><span class="t">Write again</span></button><button class="main" id="rSave" aria-label="Download Word file"><svg class="i"><use href="#i-down"/></svg><span class="t">Download Word file</span></button></div>
+  <p id="facts"></p><p id="rAlert" hidden></p>
+  <div id="pair"><section><div class="ph"><h2>Final writing</h2><button id="copyText">Copy</button></div><pre id="rText"></pre></section><section><div class="ph"><h2>Question</h2><button id="copyQ">Copy</button></div><div id="rq"></div></section></div>
+  <details class="fold"><summary>All details</summary><dl id="meta"></dl></details>
+  <details class="fold" id="sDoc"><summary><span id="sDocH">Scratchpad</span></summary><div class="ph"><span class="hint">Not counted and not part of the answer</span><button id="copyS">Copy</button></div><pre id="rScratch"></pre></details>
+  <details class="fold" id="hist" hidden><summary>Version history</summary><div class="ph"><select id="hSel" aria-label="Saved version" style="width:auto"></select></div><pre id="hText"></pre></details>
+</main>
+
+<main id="v-settings" class="page" hidden>
+  <div class="top"><h1>Settings</h1><span class="grow"></span><span class="status" id="setStatus" data-s="saved">Saved</span></div>
+  <div class="set"><label for="sName">Default writer's name<span class="hint">Filled in on each new task</span></label><input id="sName" maxlength="120" autocomplete="off"></div>
+  <div class="set"><label for="sDur">Default duration in minutes</label><input id="sDur" type="number" min="2" max="600"></div>
+  <div class="set"><label for="sLow">Low-time warning in minutes<span class="hint">On short tasks it starts in the last quarter</span></label><input id="sLow" type="number" min="1" max="60"></div>
+  <div class="set"><label for="sSize">Writing text size</label><select id="sSize"><option value="16">Small</option><option value="18">Medium</option><option value="21">Large</option><option value="24">Extra large</option></select></div>
+  <div class="set wide"><label for="sPin">Teacher PIN<span class="hint" id="pinHint"></span></label><form class="row" id="pinF" style="flex-wrap:nowrap"><input id="sPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button id="pinB">Set PIN</button></form><span class="hint" id="pinMsg" role="status"></span></div>
+  <div class="set wide"><label class="chk" style="font-weight:700;font-size:14px"><input type="checkbox" id="sSound">Play sounds: reminders and the time-up alarm</label>
+    <div class="row" style="flex-wrap:nowrap"><input type="range" id="sVol" min="10" max="100" step="10" aria-label="Volume" style="flex:1"><button id="testAlarm">Test</button></div><span class="hint" id="alarmMsg" role="status"></span></div>
+</main>
+</div>
+
+<dialog id="done" aria-labelledby="doneH"><p id="doneT">TIME IS UP</p><h2 id="doneH"></h2><p id="doneP"></p><div id="doneW"></div><div id="dl" role="status"><div><p id="dlT"></p><p id="dlF"></p></div><button id="doneSave">Download again</button></div><p id="doneL" class="hint"></p>
+  <div class="row"><button class="main" id="doneReview">Review your answer</button><button id="doneNew">New writing</button><button id="doneMute" hidden>Stop alarm</button></div></dialog>
+<dialog id="prev" aria-labelledby="prevH"><div class="ph"><h2 id="prevH">Question preview</h2><button class="ic" id="prevX" aria-label="Close" title="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="qBody" id="prevBox"></div></dialog>
+<dialog id="full" aria-labelledby="fullH"><div class="ph"><h2 id="fullH">Question image</h2><span id="fullClock"></span><div class="row"><button class="main" id="fullSubmit">SUBMIT</button><button class="ic" id="fullX" aria-label="Close" title="Close"><svg class="i"><use href="#i-x"/></svg></button></div></div><div id="fullBox"></div></dialog>
+<dialog id="teach" aria-labelledby="teachH"><h2 id="teachH">Reset or restart</h2>
+  <form id="teachF" novalidate><div class="field" id="pinBox"><label for="pin">Teacher PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-describedby="pinErr"><span class="err" id="pinErr" role="alert" hidden>That PIN is not correct.</span></div>
+  <p class="hint" id="teachP"></p><div class="row" style="margin-top:16px"><button class="main" id="tReset" value="reset">Reset timer</button><button class="red" id="tRestart" value="restart">Restart task</button><button type="button" id="tNo">Cancel</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="askH"><h2 id="askH"></h2><p id="askP"></p><p id="askX" hidden></p><div class="row"><button id="askNo"></button><button class="main" id="askYes"></button></div></dialog>
+
+<!--live-->
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const icon = n => { const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use'); v.setAttribute('class', 'i'); v.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + n); v.append(u); return v; };
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+const MIN = 60000;
+
+/* ---------- Clock: wall time that never runs backwards while the page is open ---------- */
+let wall0 = Date.now(); const perf0 = performance.now();
+let skew = 0;                             // server clock minus this clock, in a shared session
+const now = () => skew + Math.max(Date.now(), Math.floor(wall0 + performance.now() - perf0));
+const stamp = ms => new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const hms = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
+  return (h ? h + ':' : '') + p(Math.floor(s / 60) % 60) + ':' + p(s % 60); };
+const span = ms => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return [h && h + ' h', m && m + ' min', s % 60 && s % 60 + ' s'].filter(Boolean).join(' ') || '0 s'; };
+
+/* ---------- IndexedDB ---------- */
+let dbP = null;
+const openDB = () => dbP ||= new Promise((ok, no) => {
+  const r = indexedDB.open('focus-writing', 1);
+  r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('images', { keyPath: 'id' }); d.createObjectStore('archive', { keyPath: 'id' }); };
+  r.onsuccess = () => { const d = r.result; d.onclose = () => dbP = null; d.onversionchange = () => { d.close(); dbP = null; }; ok(d); };
+  r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
+}).catch(e => { dbP = null; throw e; });
+/* Runs fn(stores) in one atomic transaction. Resolves only after the transaction has committed. */
+async function tx(names, mode, fn, durability = 'relaxed') {
+  const db = await openDB();
+  return new Promise((ok, no) => {
+    let t; try { t = db.transaction(names, mode, { durability }); } catch (e) { dbP = null; return no(e); }
+    const out = {}; t.oncomplete = () => ok(out.v); t.onerror = t.onabort = () => no(t.error || new Error('Transaction aborted'));
+    try { fn(n => t.objectStore(n), v => out.v = v); } catch (e) { try { t.abort(); } catch {} no(e); }
+  });
+}
+const get = (store, key) => tx([store], 'readonly', (s, r) => { const q = s(store).get(key); q.onsuccess = () => r(q.result); });
+const all = store => tx([store], 'readonly', (s, r) => { const q = s(store).getAll(); q.onsuccess = () => r(q.result); });
+
+function banner(msg, copy) { $('banner').hidden = !msg; $('bannerText').textContent = msg || ''; $('bannerCopy').hidden = !copy; }
+
+/* One write at a time. Changes made during a write are picked up by the next one; nothing is written when nothing changed. */
+class Saver {
+  constructor(key, snap, badge) { this.key = key; this.snap = snap; this.badge = badge; this.dirty = false; this.busy = null; this.off = true; }
+  show(s, t) { clearTimeout(this.t); const set = () => { if (this.badge.dataset.s !== s) this.badge.dataset.s = s; if (this.badge.textContent !== t) this.badge.textContent = t; };
+    s === 'saved' ? this.t = setTimeout(set, 250) : set(); }
+  touch() { if (this.off) return; this.dirty = true; this.show('saving', 'Saving…'); this.flush(); }
+  flush() { if (!this.busy && this.dirty && !this.off) this.busy = this.run().finally(() => { this.busy = null; if (this.dirty && !this.failed) this.flush(); }); return this.busy || Promise.resolve(); }
+  async run() {
+    while (this.dirty && !this.off) {
+      this.dirty = false;
+      try { const v = this.snap(); await tx(['kv'], 'readwrite', s => s('kv').put(v, this.key));
+        if (this.failed) { this.failed = false; banner(''); } }
+      catch (e) { this.dirty = true; this.failed = true; this.show('error', 'Not saved');
+        banner('Your latest changes could not be saved' + (e && e.name === 'QuotaExceededError' ? ' because this browser is out of storage space' : '') + '. Retrying every second. Keep this page open.', this.key === 'active'); return; }
+    }
+    if (!this.off) this.show('saved', 'Saved');
+  }
+  async stop() { while (this.busy) await this.busy; this.off = true; this.dirty = false; clearTimeout(this.t); }
+}
+
+/* ---------- State ---------- */
+let live = null;       // live-collaboration module; only the web edition with sharing loads one
+let S = null;          // active session (null when none)
+let view = '', finishing = false, lockedOut = false;
+let cfg = { name: '', dur: 40, low: 5, size: 18, sound: true, vol: 70, pin: '', last: {} };
+let D = null;          // setup draft
+const blank = () => ({ name: cfg.name, title: '', dur: String(cfg.dur), min: '', max: '', draft: '5', draftN: '', check: '2', early: true, mode: 'exam', reminders: [10, 5, 1], ...cfg.last, q: '', images: [], createdAt: now() });
+const draft = new Saver('draft', () => structuredClone(D), $('draftStatus'));
+const sess = new Saver('active', () => { S.rev++; S.savedAt = now(); return structuredClone(S); }, $('status'));
+
+/* ---------- Views and lockdown ---------- */
+const VIEWS = ['load', 'wait', 'setup', 'write', 'archive', 'review', 'settings'];
+function go(v) {
+  if (S && v !== 'write') { warn('The examination is in progress. Submit your work to leave this screen.'); v = 'write'; if (view === 'write') return false; }
+  view = v; VIEWS.forEach(x => $('v-' + x).hidden = x !== v);
+  $('nav').hidden = ['load', 'write', 'wait'].includes(v);
+  document.querySelectorAll('[data-go]').forEach(b => b.dataset.go === (v === 'review' ? 'archive' : v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  return true;
+}
+let warnT;
+function warn(msg, ms = 6000) { $('notice').textContent = msg; $('notice').hidden = false; clearTimeout(warnT); warnT = setTimeout(() => $('notice').hidden = true, ms); }
+const trap = () => { try { history.pushState({ focus: 1 }, ''); } catch {} };
+addEventListener('popstate', () => { if (!S || S.guest) return; trap(); warn('Back and forward are disabled during the examination. The timer is still running.'); });
+addEventListener('beforeunload', e => { if (S && !S.guest && !finishing && !lockedOut) { mirror(); e.preventDefault(); e.returnValue = ''; } });
+addEventListener('keydown', e => {
+  if (!S) return;
+  const k = e.key, mod = e.ctrlKey || e.metaKey;
+  if ((e.altKey && !mod && (k === 'ArrowLeft' || k === 'ArrowRight') && !/Mac/.test(navigator.platform)) || (e.metaKey && (k === '[' || k === ']')) || k === 'BrowserBack' || k === 'BrowserForward') {
+    e.preventDefault(); warn('Back and forward are disabled during the examination.');
+  } else if (mod && k.toLowerCase() === 's') { e.preventDefault(); sess.flush(); }
+}, true);
+/* A file dropped on the page would otherwise replace it. */
+for (const t of ['dragover', 'drop']) addEventListener(t, e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+let left = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { mirror(); if (S) left = true; sess.flush(); }
+  else { tick(); if (S && left && !S.pausedAt) warn('You left the writing screen. The timer kept running.'); left = false; }
+});
+addEventListener('pagehide', mirror);
+/* Synchronous last-moment copy, in case the page dies before an IndexedDB write commits. */
+function mirror() { if (S && !S.guest && !finishing && !lockedOut) try { localStorage.setItem('focus-writing-last', JSON.stringify({ ...S, rev: S.rev + 1 })); } catch {} }
+
+function ask(h, p, yes, no = 'Cancel', extra = '', back = null) { return new Promise(r => { $('askH').textContent = h; $('askP').textContent = p; $('askYes').hidden = !yes; $('askYes').textContent = yes; $('askNo').textContent = no; $('askX').textContent = extra; $('askX').hidden = !extra; const d = $('ask'); let v = false;
+  $('askYes').onclick = () => { v = true; d.close(); }; $('askNo').onclick = () => { d.close(); back?.focus(); }; d.onclose = () => r(v); d.showModal(); $('askNo').focus(); }); }
+
+/* ---------- Image viewer ---------- */
+let urls = [];
+const freeUrls = () => { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; };
+let remoteImages = null;                 // set while taking part in someone else's session
+const imgBlob = async id => remoteImages ? remoteImages(id) : (await get('images', id))?.blob;
+async function blobUrl(id) { const b = await imgBlob(id); if (!b) return ''; const u = URL.createObjectURL(b); urls.push(u); return u; }
+function viewer(list, first = 0, full = false) {
+  let i = first, z = 1, fit = true;
+  const img = el('img', { draggable: false }), stage = el('div', { className: 'vs', tabIndex: 0 }), out = el('output');
+  stage.setAttribute('aria-label', 'Question image. Use + and - to zoom, arrow keys to move.'); stage.append(img);
+  const nat = () => img.naturalWidth || 800;
+  const fitZ = () => Math.min((stage.clientWidth - 16) / nat(), (stage.clientHeight - 16) / (img.naturalHeight || 600)) || 1;
+  const paint = () => { img.style.width = nat() * z + 'px'; img.style.height = 'auto'; out.textContent = Math.round(z * 100) + '%'; };
+  function zoom(nz, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) {
+    fit = false; nz = Math.min(8, Math.max(.05, nz));
+    const a = img.getBoundingClientRect(), b = stage.getBoundingClientRect(), fx = (b.left + cx - a.left) / a.width, fy = (b.top + cy - a.top) / a.height;
+    z = nz; paint(); const c = img.getBoundingClientRect();
+    stage.scrollLeft += c.left + fx * c.width - b.left - cx; stage.scrollTop += c.top + fy * c.height - b.top - cy;
+  }
+  const doFit = () => { fit = true; z = fitZ(); paint(); };
+  const btn = (t, l, f) => { const b = el('button', { type: 'button', className: 'ic', onclick: f }, t === '1:1' ? el('span', { className: 't', textContent: t }) : icon(t)); b.setAttribute('aria-label', l); b.title = l; return b; };
+  const pos = el('span'), prev = btn('left', 'Previous image', () => load(i - 1)), next = btn('right', 'Next image', () => load(i + 1));
+  function load(n) { i = n; img.onload = doFit; img.onerror = () => out.textContent = 'Error'; img.src = list[i].url; img.alt = 'Question image ' + (i + 1); pos.textContent = `${i + 1} of ${list.length}`; prev.disabled = !i; next.disabled = i === list.length - 1; }
+  const bar = el('div', { className: 'vt' }, btn('minus', 'Zoom out', () => zoom(z / 1.25)), out, btn('plus', 'Zoom in', () => zoom(z * 1.25)), btn('1:1', 'Reset zoom to 100%', () => zoom(1)), btn('fit', 'Fit image to screen', doFit));
+  if (!full) bar.append(btn('full', 'View image full size', () => openFull(list, i)));
+  if (list.length > 1) bar.append(el('span', { className: 'pg' }, prev, pos, next));
+  stage.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const b = stage.getBoundingClientRect(); zoom(z * Math.exp(-e.deltaY / 300), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  stage.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) return; if (e.key === '+' || e.key === '=') zoom(z * 1.25); else if (e.key === '-') zoom(z / 1.25); else if (e.key === '0') doFit(); });
+  /* Drag to move; letting go while moving glides to a stop. */
+  let glide = 0;
+  stage.addEventListener('pointerdown', e => { cancelAnimationFrame(glide); if (e.pointerType !== 'mouse' || e.button) return;
+    let x = e.clientX, y = e.clientY, vx = 0, vy = 0, at = e.timeStamp; stage.setPointerCapture(e.pointerId); stage.classList.add('pan');
+    stage.onpointermove = m => { const dx = x - m.clientX, dy = y - m.clientY, dt = Math.max(1, m.timeStamp - at); stage.scrollLeft += dx; stage.scrollTop += dy; vx = vx * .6 + dx / dt * .4; vy = vy * .6 + dy / dt * .4; x = m.clientX; y = m.clientY; at = m.timeStamp; };
+    stage.onpointerup = stage.onpointercancel = u => { stage.onpointermove = stage.onpointerup = stage.onpointercancel = null; stage.classList.remove('pan');
+      if (u.timeStamp - at > 80 || matchMedia('(prefers-reduced-motion:reduce)').matches) return; let t = performance.now(), px = stage.scrollLeft, py = stage.scrollTop;
+      const step = n => { const d = Math.min(40, n - t); t = n; px += vx * d; py += vy * d; stage.scrollLeft = px; stage.scrollTop = py; const k = Math.exp(-d / 220); vx *= k; vy *= k; if (Math.hypot(vx, vy) > .02) glide = requestAnimationFrame(step); }; glide = requestAnimationFrame(step); }; });
+  stage.addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
+  new ResizeObserver(() => fit && img.complete && img.naturalWidth && doFit()).observe(stage);
+  const root = el('div', { className: 'vw' }, bar, stage); load(first); return root;
+}
+/* Full-size view stays inside the app, so it works during a locked session. The countdown stays visible. */
+function openFull(list, i) { $('fullClock').hidden = !S; $('fullSubmit').hidden = !S || !!S.guest; $('fullBox').before($('remind')); lastPaint = ''; tick(); $('full').showModal(); $('fullBox').replaceChildren(viewer(list, i, true)); }
+$('fullX').onclick = () => $('full').close(); $('full').onclose = () => { $('fullBox').replaceChildren(); $('desk').before($('remind')); };
+async function renderQuestion(box, q, images) {
+  freeUrls(); const list = []; for (const m of images) { const url = await blobUrl(m.id); if (url) list.push({ url }); }
+  box.replaceChildren(); box.classList.toggle('both', !!q && !!list.length);
+  if (q) box.append(el('p', { className: 'qt', textContent: q }));
+  if (list.length) box.append(viewer(list));
+  if (list.length && box.id === 'qBody') box.append(el('div', { className: 'all' }, ...list.map((m, i) => { const b = el('button', { type: 'button', title: 'View full size', onclick: () => openFull(list, i) }, el('img', { src: m.url, alt: 'Question image ' + (i + 1) })); b.setAttribute('aria-label', `View question image ${i + 1} full size`); return b; })));
+  if (!q && !list.length) box.append(el('p', { className: 'qt hint', textContent: 'No question was added.' }));
+}
+
+/* ---------- Setup ---------- */
+function fillSetup() {
+  $('name').value = D.name; $('title').value = D.title; $('dur').value = D.dur; $('qText').value = D.q; $('minW').value = D.min; $('maxW').value = D.max; showRem(); $('draft').value = D.draft; $('draftN').value = D.draftN; $('check').value = D.check; $('early').checked = D.early; plan();
+  $(D.mode === 'practice' ? 'modePractice' : 'modeExam').checked = true;
+  for (const x of ['nameErr', 'durErr', 'draftErr', 'minWErr', 'maxWErr', 'imgErr']) $(x).hidden = true;
+}
+/* Changes to images run one after another, so quick clicks can't cross over. */
+let adding = Promise.resolve();
+const job = f => adding = adding.then(() => D && f()).catch(() => imgErr('That image could not be changed. Try again.'));
+const OKTYPE = /^image\/(png|jpe?g|webp)$/, WANT = '. Use a PNG, JPG or WEBP image.';
+const store = async (blob, name) => { const id = uid(); await tx(['images'], 'readwrite', s => s('images').put({ id, name, blob }), 'strict'); return { id, name }; };
+const drop = async id => { try { await draft.flush(); await tx(['images'], 'readwrite', s => s('images').delete(id)); } catch {} if (turl.has(id)) { URL.revokeObjectURL(turl.get(id)); turl.delete(id); } };
+const at = id => D.images.findIndex(m => m.id === id);
+const removeImage = id => job(async () => { D.images = D.images.filter(m => m.id !== id); draft.touch(); await thumbs(); await drop(id); });
+const moveImage = (id, to, focus) => job(async () => { const i = at(id); if (i < 0 || to < 0 || to >= D.images.length || i === to) return; const [m] = D.images.splice(i, 1); D.images.splice(to, 0, m); draft.touch(); await thumbs();
+  if (focus) { const f = $('thumbs').children[to], b = f.querySelector(focus); (b.disabled ? f.querySelector('button:not(:disabled)') : b).focus(); } });
+const swap = async (id, m) => { const i = at(id); if (i < 0) return; D.images[i] = m; draft.touch(); await thumbs(); await drop(id); };
+const replaceImage = (id, f) => job(async () => { imgErr(''); if (!OKTYPE.test(f.type) || !await canShow(f)) return imgErr('Not replaced: ' + f.name + WANT); await swap(id, await store(new Blob([await f.arrayBuffer()], { type: f.type }), f.name)); });
+const rotateImage = id => job(async () => { const r = await get('images', id), b = await createImageBitmap(r.blob), c = el('canvas', { width: b.height, height: b.width }), g = c.getContext('2d');
+  g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(b, 0, 0); const out = await new Promise(k => c.toBlob(k, r.blob.type, .95)); if (!out) throw 0;
+  const i = at(id); await swap(id, await store(out, r.name)); $('thumbs').children[i]?.querySelector('.ro').focus(); });
+let thumbRun = 0, dragId = null; const turl = new Map();
+async function thumbs() {
+  const run = ++thumbRun, figs = [], n = D.images.length;
+  for (const [i, m] of D.images.entries()) {
+    if (!turl.has(m.id)) { const rec = await get('images', m.id); if (run !== thumbRun) return; if (rec) turl.set(m.id, URL.createObjectURL(rec.blob)); }
+    const b = (cls, ic, label, f, off = false) => { const x = el('button', { type: 'button', className: 'ic ' + cls, onclick: f, disabled: off, title: label }, icon(ic)); x.setAttribute('aria-label', `${label}: image ${i + 1}`); return x; };
+    const fig = el('figure', { draggable: true }, el('img', { src: turl.get(m.id) || '', alt: m.name, draggable: false }), el('figcaption', { textContent: `${i + 1}. ${m.name}`, title: m.name }),
+      el('div', { className: 'ctl' }, b('up', 'left', 'Move earlier', () => moveImage(m.id, i - 1, '.up'), !i), b('dn', 'right', 'Move later', () => moveImage(m.id, i + 1, '.dn'), i === n - 1),
+        b('ro', 'turn', 'Rotate', () => rotateImage(m.id)), b('rp', 'swap', 'Replace', () => { $('fileOne').onchange = () => { const f = $('fileOne').files[0]; $('fileOne').value = ''; if (f) replaceImage(m.id, f); }; $('fileOne').click(); }), b('rm red', 'bin', 'Remove', () => removeImage(m.id))));
+    fig.ondragstart = e => { dragId = m.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('application/x-focus-image', m.id); fig.classList.add('drag'); };
+    fig.ondragend = () => { dragId = null; fig.classList.remove('drag'); };
+    fig.ondragover = e => { if (dragId && dragId !== m.id) { e.preventDefault(); fig.classList.add('to'); } };
+    fig.ondragleave = () => fig.classList.remove('to');
+    fig.ondrop = e => { fig.classList.remove('to'); if (dragId) { e.preventDefault(); moveImage(dragId, i); } };
+    figs.push(fig);
+  }
+  $('thumbs').replaceChildren(...figs);
+}
+$('preview').onclick = async () => { await adding; if (!D) return; $('prev').showModal(); await renderQuestion($('prevBox'), D.q, D.images); };
+$('prevX').onclick = () => $('prev').close(); $('prev').onclose = () => { $('prevBox').replaceChildren(); $('prevBox').classList.remove('both'); };
+async function openSetup() { if (!go('setup')) return; freeUrls(); fillSetup(); draft.off = false; await thumbs(); }
+const imgErr = m => { $('imgErr').textContent = m; $('imgErr').hidden = !m; };
+const canShow = blob => new Promise(r => { const u = URL.createObjectURL(blob), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); r(true); }; i.onerror = () => { URL.revokeObjectURL(u); r(false); }; i.src = u; });
+const addImages = files => job(async () => {
+  imgErr(''); const bad = [];
+  for (const f of files) {
+    const name = f.name || 'Pasted image';
+    if (!OKTYPE.test(f.type) || !await canShow(f)) { bad.push(name); continue; }
+    try { D.images.push(await store(new Blob([await f.arrayBuffer()], { type: f.type }), name)); draft.touch(); }
+    catch { bad.push(name + ' (could not be stored)'); }
+  }
+  if (bad.length) imgErr('Not added: ' + bad.join(', ') + WANT);
+  await thumbs();
+});
+for (const [id, key] of [['name', 'name'], ['title', 'title'], ['dur', 'dur'], ['draftN', 'draftN'], ['minW', 'min'], ['maxW', 'max'], ['qText', 'q']]) $(id).addEventListener('input', () => { D[key] = $(id).value; $(id + 'Err') && ($(id + 'Err').hidden = true); if (['dur', 'draftN'].includes(key)) plan(); if (key === 'max') nowSet(); draft.touch(); });
+for (const id of ['modeExam', 'modePractice']) $(id).addEventListener('change', () => { D.mode = $(id).value; nowSet(); draft.touch(); });
+document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { $('dur').value = D.dur = b.dataset.min; $('durErr').hidden = true; plan(); draft.touch(); });
+document.querySelectorAll('[data-words]').forEach(b => b.onclick = () => { $('minW').value = D.min = b.dataset.words; $('minWErr').hidden = true; draft.touch(); });
+const draftMin = () => Number(D.draft === 'custom' ? D.draftN : D.draft);
+/* The three phases share the total: final writing is whatever the draft and the error check leave. */
+function plan() {
+  $('draftBox').hidden = D.draft !== 'custom'; const d = Number(D.dur), p = draftMin(), c = Number(D.check);
+  const okD = Number.isInteger(d) && d >= 2 && d <= 600, okP = Number.isInteger(p) && p >= (D.draft === 'custom' ? 1 : 0) && p + c < d, good = okD && okP;
+  $('draftErr').hidden = okP || !okD || D.draft === 'custom' && D.draftN === '';
+  $('plan').hidden = !good; if (good) { $('planT').textContent = [p && `Draft ${p} min`, `Final writing ${d - p - c} min`, c && `Error check ${c} min`].filter(Boolean).join(' · '); [p, d - p - c, c].forEach((n, i) => { const x = $('planBar').children[i]; x.hidden = !n; x.style.flex = n; }); } return good;
+}
+$('check').onchange = () => { D.check = $('check').value; plan(); draft.touch(); };
+$('draft').onchange = () => { D.draft = $('draft').value; plan(); draft.touch(); if (D.draft === 'custom') $('draftN').focus(); };
+$('early').onchange = () => { D.early = $('early').checked; nowSet(); draft.touch(); };
+const nowSet = () => { const r = D.reminders; $('moreNow').textContent = [D.mode === 'exam' ? 'Exam timer' : 'Practice timer', r.length ? `reminders ${r.join(', ')} min` : 'no reminders', D.max && `max ${D.max} words`, !D.early && 'no early submission'].filter(Boolean).join(' · '); };
+const showRem = () => { for (const m of [10, 5, 1]) $('rem' + m).checked = D.reminders.includes(m); $('rem0').checked = !D.reminders.length; nowSet(); };
+for (const m of [10, 5, 1, 0]) $('rem' + m).onchange = () => { D.reminders = m ? [10, 5, 1].filter(x => $('rem' + x).checked) : []; showRem(); draft.touch(); };
+$('pick').onclick = () => $('file').click();
+$('file').onchange = () => { const f = [...$('file').files]; $('file').value = ''; addImages(f); };
+document.addEventListener('paste', e => { if (view !== 'setup') return; const f = [...(e.clipboardData?.files || [])].filter(x => x.type.startsWith('image/')); if (f.length && !e.clipboardData.getData('text/plain')) { e.preventDefault(); addImages(f); } });
+$('v-setup').addEventListener('dragover', e => { if (!dragId && [...e.dataTransfer.types].includes('Files')) $('drop').classList.add('over'); });
+$('v-setup').addEventListener('dragleave', e => { if (!$('v-setup').contains(e.relatedTarget)) $('drop').classList.remove('over'); });
+$('v-setup').addEventListener('drop', e => { $('drop').classList.remove('over'); const f = [...(e.dataTransfer?.files || [])]; if (f.length) { e.preventDefault(); addImages(f); } });
+$('clear').onclick = async () => { if (!await ask('Clear this form?', 'The question, images and details you entered here will be removed.', 'Clear form')) return;
+  const old = D.images; D = blank(); draft.touch(); fillSetup(); thumbs(); try { await tx(['images'], 'readwrite', s => old.forEach(m => s('images').delete(m.id))); } catch {} };
+
+let starting = false;
+$('form').onsubmit = async e => {
+  e.preventDefault(); if (starting || S) return;
+  const mins = Number(D.dur), okN = !!D.name.trim(), okD = Number.isInteger(mins) && mins >= 2 && mins <= 600, okC = plan();
+  const whole = n => Number.isInteger(n) && n >= 1 && n <= 20000, min = Number(D.min), max = D.max === '' ? null : Number(D.max);
+  const okMin = whole(min), okMax = !$('maxW').validity.badInput && (max === null || whole(max) && (!okMin || max >= min));
+  $('nameErr').hidden = okN; $('durErr').hidden = okD; $('draftErr').hidden = okC || !okD; $('minWErr').hidden = okMin; $('maxWErr').hidden = okMax;
+  if (!okN) return $('name').focus(); if (!okD) return $('dur').focus(); if (!okC) return $(D.draft === 'custom' ? 'draftN' : 'draft').focus(); if (!okMin) return $('minW').focus(); if (!okMax) { $('more').open = true; return $('maxW').focus(); }
+  starting = true; $('start').disabled = true; unlockAudio();
+  try {
+    await adding; await draft.stop();
+    const t = now();
+    const s = { id: uid(), status: 'writing', name: D.name.trim(), title: D.title.trim(), mode: D.mode, question: D.q, images: D.images, createdAt: D.createdAt, startedAt: t, durationMs: mins * MIN, minWords: min, maxWords: max, draftMs: draftMin() * MIN, checkMs: Number(D.check) * MIN, earlyOk: D.early, reminders: D.reminders.filter(m => m < mins - draftMin() - Number(D.check)), reminded: [],
+      clockStart: t, pausedMs: 0, pausedAllMs: 0, pausedAt: null, text: '', scratch: '', scratchOpen: false, questionOpen: !!(D.q.trim() || D.images.length), rev: 1, savedAt: t };
+    await tx(['kv'], 'readwrite', k => { k('kv').put(s, 'active'); k('kv').delete('draft'); }, 'strict');
+    banner(''); cfg.last = { dur: D.dur, min: D.min, max: D.max, draft: D.draft, draftN: D.draftN, check: D.check, reminders: D.reminders }; prefs.touch(); S = s; D = null; try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+    trap(); await openWriting();
+  } catch (err) { draft.off = false; banner('The session could not start because this browser would not save it. Check that private browsing is off and there is free storage, then try again.'); }
+  starting = false; $('start').disabled = false;
+};
+
+/* ---------- Text areas: undo history kept separately for each ---------- */
+class Field {
+  constructor(id, key) {
+    this.n = $(id); this.key = key; this.clear();
+    this.n.addEventListener('beforeinput', e => { if (!S || S.pausedAt || locked(this.key) || now() >= deadline()) { e.preventDefault(); tick(); return; } this.pre = [this.n.selectionStart, this.n.selectionEnd]; });
+    this.n.addEventListener('input', e => { if (!S || finishing) return; if (S.shared) live.input(this.key, this.n); else this.record(e); this.commit(); });
+    this.n.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key.toLowerCase();
+      if (k === 'z') { e.preventDefault(); this.step(e.shiftKey ? 1 : -1); } else if (k === 'y') { e.preventDefault(); this.step(1); } });
+  }
+  clear() { this.past = []; this.next = []; this.last = this.n.value; this.kind = ''; this.at = 0; this.buttons(); }
+  record(e) {
+    const t = now(), typing = e.inputType === 'insertText' || e.inputType === 'insertCompositionText', kind = typing ? 'type' : e.inputType === 'deleteContentBackward' ? 'del' : '';
+    if (!(e.isComposing || (kind && kind === this.kind && t - this.at < 900 && !(typing && /\s/.test(e.data || ''))))) { this.past.push([this.last, ...(this.pre || [0, 0])]); if (this.past.length > 400) this.past.shift(); }
+    this.kind = kind; this.at = t; this.next = []; this.last = this.n.value; this.buttons();
+  }
+  step(d) { if (S?.shared) return live.undo(this.key, d); const from = d < 0 ? this.past : this.next, to = d < 0 ? this.next : this.past; if (!from.length || this.n.readOnly) return;
+    to.push([this.n.value, this.n.selectionStart, this.n.selectionEnd]); const [v, a, b] = from.pop(); this.n.value = this.last = v; this.n.setSelectionRange(a, b); this.kind = ''; this.n.focus(); this.buttons(); this.commit(); }
+  commit() { S[this.key] = this.n.value; if (this.key === 'text') S.editedAt = now(); sess.touch(); words(); }
+  buttons() { if (this.key === 'text' && !S?.shared) { $('undo').disabled = !this.past.length; $('redo').disabled = !this.next.length; } }
+}
+const deadline = () => S.clockStart + S.durationMs + S.pausedMs;      // end of the task: writing stops and it is submitted
+/* The phase is worked out from the start time on every tick, never stored or counted separately, so a reload or a sleeping tab cannot shift it. */
+const draftEnd = () => S.clockStart + S.pausedMs + (S.draftMs || 0);
+const writeEnd = () => deadline() - (S.checkMs || 0);                 // the error check fills the rest; the writing stays open in it
+const phase = () => { const t = S.pausedAt || now(); return S.draftMs && t < draftEnd() ? 'draft' : S.checkMs && t >= writeEnd() ? 'check' : 'final'; };
+const locked = k => !!S.draftMs && (k === 'text') === (phase() === 'draft');      // draft: only the notes open; afterwards only the writing
+
+const fText = new Field('text', 'text'), fScratch = new Field('scratch', 'scratch');
+$('undo').onclick = () => fText.step(-1); $('redo').onclick = () => fText.step(1);
+/* A word is any run of text between spaces, line breaks or long dashes that holds at least one letter or digit. */
+const countWords = t => { let n = 0; for (const w of t.split(/[\s\u2014]+|--+/)) if (/[\p{L}\p{N}]/u.test(w)) n++; return n; };
+const nw = n => n.toLocaleString('en-US') + (n === 1 ? ' word' : ' words');
+/* The one place that decides validity: enough words, and nothing written after time ran out. */
+function judge(text, min, onTime = true) { const wordCount = countWords(text), missingWords = Math.max(0, min - wordCount); return { wordCount, missingWords, onTime, validity: missingWords > 0 || !onTime ? 'INVALID' : 'VALID' }; }
+function words() {
+  $('sCount').textContent = nw(countWords(S.scratch)); const n = countWords(S.text), min = S.minWords, max = S.maxWords, over = max && n > max;
+  $('words').textContent = min ? `WORD COUNT: ${n} / ${min}` : `WORD COUNT: ${n}`;
+  $('wordNote').textContent = !min ? '' : over ? `${nw(n - max)} over the maximum of ${max}` : n < min ? `${min - n} more ${min - n === 1 ? 'word' : 'words'} needed` : 'Minimum reached' + (max ? `, maximum ${max}` : '');
+  $('count').className = $('wBar').className = !min ? '' : over ? 'over' : n >= min ? 'met' : ''; const pc = min ? Math.min(100, Math.floor(n / min * 100)) : 0; $('wBar').firstChild.style.width = pc + '%'; $('wBar').setAttribute('aria-valuenow', pc);
+}
+
+/* ---------- Writing screen ---------- */
+async function openWriting() {
+  finishing = false; sess.off = !!S.guest; sess.dirty = false; go('write');
+  $('wTitle').textContent = S.title || 'Untitled task'; $('wName').textContent = S.name;
+  $('text').value = S.text; $('scratch').value = S.scratch; fText.clear(); fScratch.clear();
+  tab = 'e'; $('pause').hidden = S.mode !== 'practice' || !!S.guest; $('tBar').style.setProperty('--dr', (S.draftMs || 0) / S.durationMs * 100 + '%'); $('tBar').style.setProperty('--ck', 100 - (S.checkMs || 0) / S.durationMs * 100 + '%'); $('tBar').className = S.draftMs || S.checkMs ? 'phased' : ''; shownPhase = null;
+  document.documentElement.style.setProperty('--size', cfg.size + 'px'); words();
+  $('notice').hidden = true; hideRemind(); sess.show('saved', 'Saved'); panes(); lockState(); $('submit').disabled = $('fullSubmit').disabled = S.earlyOk === false; $('submit').title = S.earlyOk === false ? 'This task is submitted by itself when time runs out' : ''; lastPaint = ''; tick();
+  await renderQuestion($('qBody'), S?.question || '', S?.images || []);
+  if (S && !S.pausedAt && phase() === 'draft') { if (innerWidth > 1000) $('scratch').focus(); } else if (S && !S.pausedAt) { $('text').focus(); const n = $('text').value.length; $('text').setSelectionRange(n, n); }
+}
+/* On a phone one panel shows at a time, chosen with the tabs; on larger screens the two toggles decide. */
+const phone = matchMedia('(max-width:700px)'); let tab = 'e';
+function panes() {
+  const two = !!S.draftMs, dr = two && phase() === 'draft', see = !S.shared || live.sees(), q = !!(S.question.trim() || S.images.length), p = phone.matches && !dr, qOpen = dr ? q : S.questionOpen;
+  if (tab === 'q' && !q || tab === 's' && !see || tab === 'e' && dr && see) tab = dr && see ? 's' : 'e';
+  /* In the final phase the locked notes fold away under the question, so the writing keeps the space. */
+  const ref = two && !dr && !p && q && S.questionOpen, home = ref ? $('qPane') : $('desk'); if ($('sPane').parentNode !== home) home.append($('sPane'));
+  $('v-write').classList.toggle('drafting', dr); $('sPane').className = ref ? S.scratchOpen ? 'ref' : 'ref shut' : '';
+  $('qPane').hidden = p ? tab !== 'q' : !qOpen; $('split').hidden = !qOpen; $('ePane').hidden = dr || p && tab !== 'e'; $('dWait').hidden = !dr || see; $('sPane').hidden = !see || (p ? tab !== 's' : !(dr || ref || S.scratchOpen));
+  $('tQ').hidden = !q || dr; $('tS').hidden = !see || dr || ref; $('tQ').setAttribute('aria-pressed', S.questionOpen); $('tS').setAttribute('aria-pressed', S.scratchOpen);
+  const name = two ? 'Draft Notes' : 'Scratchpad', act = ref ? S.scratchOpen ? 'Collapse draft notes' : 'Show draft notes' : 'Hide ' + name.toLowerCase(); $('sHead').firstChild.textContent = name; $('sCount').hidden = !two; $('sPane').setAttribute('aria-label', name); $('scratch').setAttribute('aria-label', two ? 'Draft notes' : 'Scratchpad notes');
+  $('scratch').placeholder = two ? dr ? 'Ideas, vocabulary, outline, topic sentences, examples.' : 'No draft notes were written.' : 'Notes and plans. Not counted and not part of your answer.';
+  $('hideS').hidden = dr; $('hideS').title = act; $('hideS').setAttribute('aria-label', act); $('hideS').firstChild.firstChild.setAttribute('href', ref ? '#i-right' : '#i-x'); $('tS').title = 'Show or hide the ' + name.toLowerCase(); $('tS').setAttribute('aria-label', name);
+  for (const b of $('tabs').children) { const t = b.dataset.tab; if (t === 's') b.textContent = name; b.hidden = t === 'q' ? !q : t === 's' ? !see : dr && see; b.setAttribute('aria-selected', t === tab); }
+}
+/* Moves the cursor to the new area only once typing has stopped, so the end of a note never lands in the final writing. */
+let keyAt = 0; addEventListener('keydown', () => keyAt = performance.now(), true);
+function settle(id) { if (!S || $(id).readOnly || $(id).offsetParent === null) return; if (performance.now() - keyAt < 800) return setTimeout(() => settle(id), 200); if (document.activeElement === document.body || document.activeElement === $(id === 'text' ? 'scratch' : 'text')) $(id).focus(); }
+/* Runs when the clock crosses from draft to final writing, on opening a session, and after a restart. */
+let shownPhase = null;
+function enterPhase(ph) {
+  const was = shownPhase, two = !!S.draftMs, typing = !document.querySelector('dialog[open]') && !S.pausedAt; shownPhase = ph;
+  if (ph !== 'check') S.checkOn = false;
+  if (ph === 'draft') { S.draftOver = false; tab = 's'; if (was) warn('The task was restarted. Draft Preparation has begun again.'); }
+  else if (ph === 'final' && was === 'check') warn('The timer was restarted. Final Writing has begun again.');
+  else if (two && !S.draftOver) {
+    S.draftOver = true; tab = 'e'; S.scratchOpen = !(S.question.trim() || S.images.length); sess.touch();
+    warn(`Draft Time Is Over. Final Writing has started with ${hms(Math.max(0, writeEnd() - (S.pausedAt || now())))} left. Your draft notes are kept for reference.`, 12000); if (was && cfg.sound) chime();
+  }
+  if (ph === 'check' && !S.checkOn) { S.checkOn = true; sess.touch(); hideRemind(); warn(`Final Writing Time Is Over. Error Check: ${hms(deadline() - (S.pausedAt || now()))} to correct spelling, grammar and punctuation. Your work is then submitted by itself.`, 12000); if (was && cfg.sound) chime(); }
+  $('v-write').classList.toggle('checking', ph === 'check'); $('phase').hidden = !two && !S.checkMs; $('phase').textContent = { draft: 'DRAFT', final: 'FINAL WRITING', check: 'ERROR CHECK' }[ph]; $('submit').hidden = $('fullSubmit').hidden = !!S.guest || ph === 'draft';
+  lockState(); panes();   if (was && typing && ph !== 'check') settle(ph === 'draft' ? 'scratch' : 'text');
+}
+phone.addEventListener('change', () => S && panes());
+for (const b of $('tabs').children) b.onclick = () => { if (!S) return; tab = b.dataset.tab; panes(); };
+$('tSize').onclick = () => { const z = [16, 18, 21, 24]; setCfg('size', z[(z.indexOf(cfg.size) + 1) % z.length]); document.documentElement.style.setProperty('--size', cfg.size + 'px'); if (S) $('text').focus(); };
+function lockState() { const lock = !S || finishing || !!S.pausedAt; $('text').readOnly = lock || locked('text') || !!S.shared && !live.can('text'); $('scratch').readOnly = lock || locked('scratch') || !!S.shared && !live.can('scratch'); $('pause').lastChild.textContent = $('pause').title = S?.pausedAt ? 'Resume' : 'Pause'; $('pause').firstChild.firstChild.setAttribute('href', S?.pausedAt ? '#i-right' : '#i-pause'); $('pause').classList.toggle('main', !!S?.pausedAt); $('reset').hidden = !S || finishing || !!S.guest || !(S.mode === 'practice' ? S.pausedAt : cfg.pin); }
+$('tQ').onclick = () => { if (!S) return; S.questionOpen = !S.questionOpen; panes(); sess.touch(); };
+const toggleS = () => { if (!S) return; S.scratchOpen = !S.scratchOpen; panes(); sess.touch(); $(S.scratchOpen && !S.draftMs ? 'scratch' : 'text').focus(); };
+$('sPane').firstElementChild.onclick = e => { if (S && phase() === 'draft' && !e.target.closest('button')) { $('desk').scrollTop = $('desk').scrollHeight; return $('scratch').focus(); } if ($('sPane').classList.contains('ref') && !e.target.closest('button')) toggleS(); };
+$('tS').onclick = $('hideS').onclick = toggleS;
+$('pause').onclick = () => { tick(); if (!S || finishing || S.mode !== 'practice') return; if (S.shared) return live.timer(S.pausedAt ? 'resume' : 'pause'); const t = now();
+  if (S.pausedAt) { S.pausedMs += t - S.pausedAt; S.pausedAllMs += t - S.pauseBegan; S.pausedAt = S.pauseBegan = null; } else S.pausedAt = S.pauseBegan = t;
+  lockState(); tick(); sess.touch(); if (!S.pausedAt) $(phase() === 'draft' ? 'scratch' : 'text').focus(); };
+/* Practice: anyone, while paused. Exam: only with the teacher's PIN, so a student cannot win extra time. */
+const pinHash = p => { let n = 2166136261; for (const c of 'focus-writing:' + p) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return String(n >>> 0); };
+$('reset').onclick = () => { if (!S || $('reset').hidden) return; const need = S.mode !== 'practice'; $('pinBox').hidden = !need; $('pin').value = ''; $('pinErr').hidden = true;
+  $('teachP').textContent = `Reset timer: the clock goes back to ${span(S.durationMs)}${S.draftMs ? ', starting with the draft' : ''}. All text is kept. Restart task: the clock starts again and the writing and notes are erased.`; $('teach').showModal(); $(need ? 'pin' : 'tNo').focus(); };
+$('tNo').onclick = () => $('teach').close(); $('pin').oninput = () => $('pinErr').hidden = true;
+$('teachF').onsubmit = async e => { e.preventDefault(); if (!S) return $('teach').close(); const clear = e.submitter?.value === 'restart';
+  if (!$('pinBox').hidden && pinHash($('pin').value) !== cfg.pin) { $('pinErr').hidden = false; return $('pin').select(); }
+  $('teach').close(); if (clear && !await ask('Erase and restart?', 'The writing and notes in this task will be erased. This cannot be undone.', 'Erase and restart')) return;
+  if (!S || finishing) return; if (S.shared) return live.timer('reset', { clear }); const t = now();
+  if (clear) { S.text = S.scratch = $('text').value = $('scratch').value = ''; fText.clear(); fScratch.clear(); S.startedAt = t; S.pausedAllMs = 0; S.pausedAt = S.pauseBegan = null; S.reminded = []; words(); } else if (S.pausedAt) S.pausedAt = t;
+  S.clockStart = t; S.pausedMs = 0; S.resets = (S.resets || 0) + 1; S.editedAt = null; hideRemind(); lockState(); tick(); sess.touch(); };
+{ const setQ = px => { const w = $('desk').clientWidth; $('desk').style.setProperty('--q', Math.min(w * .7, Math.max(260, px)) + 'px'); };
+  $('split').onpointerdown = e => { $('split').setPointerCapture(e.pointerId); $('split').onpointermove = m => setQ(m.clientX - $('desk').getBoundingClientRect().left); };
+  $('split').onpointerup = $('split').onpointercancel = () => $('split').onpointermove = null;
+  $('split').onkeydown = e => { const d = { ArrowLeft: -30, ArrowRight: 30 }[e.key]; if (d && !e.altKey) { e.preventDefault(); setQ($('qPane').offsetWidth + d); } }; }
+
+async function submitNow() {
+  tick(); if (!S || finishing || S.guest || phase() === 'draft' || S.shared && !live.ready()) return;
+  if (S.earlyOk === false) return;
+  const j = S.minWords && judge(S.text, S.minWords);
+  if (j && j.missingWords) { await ask('SUBMISSION NOT ALLOWED', 'Your answer does not meet the minimum word count requirement.', '', 'CONTINUE WRITING', `Required: ${nw(S.minWords)}.\nCurrent: ${nw(j.wordCount)}.\nMissing: ${nw(j.missingWords)}.`, $('full').open || S.pausedAt ? null : $('text')); return; }
+  const yes = await ask('ARE YOU SURE YOU WANT TO SUBMIT?', 'Once you submit your work, you will no longer be able to edit it.', 'CONFIRM SUBMISSION', 'CANCEL', '', $('full').open || S.pausedAt ? null : $('text'));
+  if (!S || finishing) return;            // time ran out while the question was open
+  if (yes && S.shared) live.submit(); else if (yes) finalize(false, 'MANUAL'); else if (!$('full').open && !S.pausedAt) $('text').focus();
+}
+$('submit').onclick = $('fullSubmit').onclick = submitNow;
+
+const REMIND = { 10: ['10 MINUTES REMAINING', 'You have 10 minutes left. Please review your work and prepare to submit.'], 5: ['5 MINUTES REMAINING', 'Only 5 minutes left. Make sure you have completed your writing.'], 1: ['1 MINUTE REMAINING', 'Final reminder! You have 1 minute left. Submit your work now.'] };
+let remT; const hideRemind = () => { clearTimeout(remT); $('remind').hidden = true; };
+/* Each reminder is recorded in the saved session, so a refresh or a timer reset never shows it twice. */
+function remind(rem) {
+  const due = (S.reminders || []).filter(m => rem <= m * MIN && !S.reminded.includes(m)); if (!due.length) return;
+  S.reminded.push(...due); sess.touch(); const m = Math.min(...due), missed = rem < m * MIN - 15000;
+  $('remH').textContent = missed ? `LESS THAN ${REMIND[m][0]}` : REMIND[m][0];
+  $('remP').textContent = missed ? 'Time passed while the app was closed or asleep. Check the countdown and prepare to submit.' : m === 1 && S.checkMs ? 'You have 1 minute left to write. Error Check comes next.' : REMIND[m][1];
+  $('remind').className = m === 1 ? 'final' : ''; $('remind').hidden = false; clearTimeout(remT); if (cfg.sound) chime();
+  const later = () => { remT = setTimeout(() => document.hidden ? later() : hideRemind(), m === 1 ? 60000 : 20000); }; later();
+}
+$('remX').onpointerdown = e => e.preventDefault(); $('remX').onclick = hideRemind;
+
+let lastPaint = '';
+function tick() {
+  if (!S || lockedOut) return;
+  const t = S.pausedAt || now(), all = deadline() - t;
+  if (!finishing) {
+    const ph = phase(); if (ph !== shownPhase) enterPhase(ph); const ck = S.checkMs || 0, left = ph === 'draft' ? draftEnd() - t : ph === 'final' ? all - ck : all;      // the one countdown: time left in this phase
+    const lowAt = Math.min(cfg.low * MIN, (S.durationMs - (S.draftMs || 0) - ck) / 4), c = S.pausedAt ? 'paused' : ph === 'draft' ? left <= Math.min(MIN, S.draftMs / 4) ? 'low' : '' : ph === 'check' ? left <= MIN / 2 ? 'last' : '' : left <= lowAt ? !ck && left <= MIN ? 'last' : 'low' : '', key = hms(all) + c + ph;
+    if (key !== lastPaint) { lastPaint = key; $('tBar').firstChild.style.width = Math.min(100, 100 - all / S.durationMs * 100) + '%'; $('clockT').textContent = hms(left); $('fullClock').textContent = hms(left) + { draft: ' of draft time', final: ck ? ' to write' : ' to submit', check: ' to submit' }[ph]; $('clock').className = $('fullClock').className = c;
+      $('clockL').textContent = c === 'paused' ? 'paused' : ph === 'draft' ? `then ${hms(all - left - ck)} to write` : ph === 'final' && ck ? `then ${hms(ck)} to check` : 'remaining'; }
+  }
+  if (S.shared) { if (all <= 0 && !S.pausedAt) live.expired(); else if (!S.pausedAt && !finishing && phase() === 'final') remind(all - (S.checkMs || 0)); return; }
+  if (S.submitAt || all <= 0 && !S.pausedAt) finalize(); else if (!S.pausedAt && !finishing && phase() === 'final') remind(all - (S.checkMs || 0));
+}
+/* Worker timers are not slowed down when the tab is in the background. Time itself always comes from timestamps. */
+let beats = 0; const beat = () => { tick(); live?.beat(); if (++beats % 4 === 0) { sess.flush(); draft.flush(); prefs.flush(); } };
+try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'], { type: 'text/javascript' }))); w.onmessage = beat; w.onerror = () => setInterval(beat, 250); } catch { setInterval(beat, 250); }
+
+/* ---------- Automatic submission ---------- */
+let nextTry = 0;
+/* Adding to the archive and removing the active session is one transaction, so a submission is stored exactly once. */
+const archiveOnce = rec => tx(['kv', 'archive'], 'readwrite', (s, done) => { const q = s('kv').get('active'); q.onsuccess = () => { if (q.result?.id === rec.id) { s('archive').add(rec); s('kv').delete('active'); done(true); } }; }, 'strict');
+/* The single route for manual and automatic submission: lock, judge, archive. */
+async function finalize(closed = false, method = 'AUTOMATIC') {
+  if (!S || S.shared || finishing && nextTry === 0 || Date.now() < nextTry) return;
+  if (!S.submitAt) {
+    const t = now(); S.submitAt = t; S.late = closed; S.method = !S.pausedAt && t >= deadline() ? 'AUTOMATIC' : method;
+    if (S.pausedAt) S.pausedAllMs += t - S.pauseBegan;
+    mirror();                              // a crash from here on still ends in a submission, never in reopened editing
+  }
+  finishing = true; nextTry = 0; lockState(); hideRemind(); $('notice').hidden = true; $('submit').disabled = $('fullSubmit').disabled = true;
+  const auto = S.method === 'AUTOMATIC';
+  $('clock').className = ''; $('clockL').textContent = auto ? 'time is up' : 'submitted';
+  try {
+    await sess.stop();
+    const { clockStart, pausedMs, pausedAllMs, pausedAt, pauseBegan, scratchOpen, questionOpen, draftOver, checkOn, rev, savedAt, editedAt, submitAt, method, late, reminded, shared, ...rest } = S;
+    const stopped = pausedAt ? submitAt : Math.min(submitAt, deadline());
+    const examEndsAt = pausedAt ? submitAt + deadline() - pausedAt : deadline(), onTime = !(editedAt > examEndsAt + 1500);
+    const rec = { ...rest, status: 'submitted', ...(S.minWords ? judge(S.text, S.minWords, onTime) : { wordCount: countWords(S.text) }), examEndsAt, submittedAt: submitAt, deadlineAt: S.startedAt + S.durationMs, submissionMethod: method, whileClosed: !!late, writingMs: stopped - S.startedAt - pausedAllMs };
+    await archiveOnce(rec);
+    try { localStorage.removeItem('focus-writing-last'); } catch {}
+    banner(''); $('status').dataset.s = 'submitted'; $('status').textContent = 'Submitted';
+    S = null; D = blank(); for (const d of ['ask', 'teach', 'full', 'prev']) $(d).open && $(d).close(); completed(rec);
+  } catch (e) { nextTry = Date.now() + 1000; $('status').dataset.s = 'error'; $('status').textContent = 'Not submitted';
+    banner('Your writing is locked, but it could not be stored in the archive yet. Retrying every second. Keep this page open.', true); }
+}
+function completed(rec, guest = false) {
+  const late = rec.whileClosed, manual = rec.submissionMethod === 'MANUAL', dot = manual ? '.' : '', bad = rec.validity === 'INVALID';
+  $('done').classList.toggle('invalid', bad);
+  $('doneH').textContent = bad ? 'INVALID SUBMISSION' : 'SUBMISSION COMPLETED';
+  $('doneT').hidden = manual;
+  $('doneP').textContent = manual ? (bad ? 'Your submission does not meet the minimum word count requirement.' : 'Your work has been successfully submitted.')
+    : bad ? 'Your submission is invalid because you did not meet the minimum word count requirement.' : 'Your submission has been successfully completed.';
+  $('doneW').replaceChildren(...[rec.minWords && `Required: ${nw(rec.minWords)}${dot}`, `Your submission: ${nw(rec.wordCount)}${dot}`, bad && `You are short by ${nw(rec.missingWords)}.`].filter(Boolean).map(t => el('p', { textContent: t })));
+  $('dl').hidden = $('doneSave').hidden = guest;
+  $('doneL').textContent = guest ? 'The session owner has the submission.' : (late ? 'Time ran out while the app was not open. The last saved version was submitted on reopening. ' : '') + 'Saved in the archive' + (bad ? ', marked INVALID.' : '.') + ` Submitted ${stamp(rec.submittedAt)}, ${rec.submissionMethod}.` + (rec.onTime === false ? ' Writing was changed after time ran out.' : '') + (rec.maxWords && rec.wordCount > rec.maxWords ? ` It is ${nw(rec.wordCount - rec.maxWords)} over the maximum of ${rec.maxWords}.` : '');
+  const leave = f => () => { stopAlarm(); $('done').close(); f(); };
+  $('doneReview').onclick = leave(() => guest ? showRecord(rec, true) : review(rec.id)); $('doneNew').onclick = leave(openSetup); $('doneMute').onclick = stopAlarm; $('doneSave').onclick = () => exportDone(rec.id);
+  $('doneNew').textContent = 'New writing'; if (guest) { $('doneNew').textContent = 'Leave session'; $('doneNew').onclick = () => { stopAlarm(); location.href = '/'; }; }
+  $('done').showModal(); if (!guest) exportDone(rec.id);
+  if (!late && !manual && cfg.sound) alarm(10);
+}
+$('done').addEventListener('cancel', e => e.preventDefault());
+$('done').addEventListener('close', () => { if (view === 'write' && !lockedOut) openSetup(); });
+
+/* ---------- Alarm ---------- */
+let ac = null, ringing = null;
+function unlockAudio() { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => {}); } catch {} }
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => S && unlockAudio(), true);
+async function alarm(rounds) {
+  stopAlarm(); unlockAudio(); if (!ac) return false;
+  if (ac.state !== 'running') await Promise.race([ac.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]);
+  if (ac.state !== 'running') { $('doneMute').hidden = true; return false; }
+  const g = ac.createGain(), o = ac.createOscillator(), t0 = ac.currentTime + .05, v = cfg.vol / 100 * .5; o.type = 'square'; g.gain.setValueAtTime(0, t0);
+  for (let r = 0; r < rounds; r++) for (let b = 0; b < 3; b++) { const t = t0 + r * 1.2 + b * .25; o.frequency.setValueAtTime(b === 1 ? 1046 : 880, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.setValueAtTime(v, t + .16); g.gain.linearRampToValueAtTime(0, t + .2); }
+  o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + rounds * 1.2); ringing = o; $('doneMute').hidden = !$('done').open; o.onended = () => { if (ringing === o) stopAlarm(); }; return true;
+}
+async function chime() {
+  unlockAudio(); if (!ac) return; if (ac.state !== 'running') await Promise.race([ac.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]); if (ac.state !== 'running') return;
+  [660, 880].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + .03 + i * .22; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(cfg.vol / 100 * .6, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55); });
+}
+function stopAlarm() { if (ringing) { const o = ringing; ringing = null; try { o.stop(); o.disconnect(); } catch {} } $('doneMute').hidden = true; }
+
+/* ---------- Word export: builds the .docx here, from the archived submission only ---------- */
+const xml = t => String(t).replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const crcT = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n; });
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+  const head = (sig, sz, set) => { const v = new DataView(new ArrayBuffer(sz)); v.setUint32(0, sig, true); set(v); return new Uint8Array(v.buffer); };
+  for (const [name, body] of files) {
+    const n = enc.encode(name), d = typeof body === 'string' ? enc.encode(body) : body; let c = ~0; for (let i = 0; i < d.length; i++) c = crcT[(c ^ d[i]) & 255] ^ c >>> 8; c = ~c >>> 0;
+    const common = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, n.length, true); };
+    parts.push(head(0x04034b50, 30, v => common(v, 4)), n, d);
+    const off = at; dir.push(head(0x02014b50, 46, v => { v.setUint16(4, 20, true); common(v, 6); v.setUint32(42, off, true); }), n); at += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((a, x) => a + x.length, 0);
+  return new Blob([...parts, ...dir, head(0x06054b50, 22, v => { v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, size, true); v.setUint32(16, at, true); })], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+/* Phone photos can carry a "turn me" flag that Word may ignore. */
+function turned(b) { const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 2;
+  try { while (o < v.byteLength && v.getUint8(o) === 0xFF) { const m = v.getUint8(o + 1), len = v.getUint16(o + 2); if (m === 0xDA) break;
+    if (m === 0xE1 && v.getUint32(o + 4) === 0x45786966) { const t = o + 10, le = v.getUint16(t) === 0x4949, d = t + v.getUint32(t + 4, le); for (let i = 0; i < v.getUint16(d, le); i++) if (v.getUint16(d + 2 + i * 12, le) === 0x112) return v.getUint16(d + 10 + i * 12, le) > 1; }
+    o += 2 + len; } } catch {} return false; }
+/* PNG, JPEG and GIF go in untouched. WEBP becomes a lossless PNG, because Word cannot open WEBP. */
+async function docImage(blob) {
+  const bmp = await createImageBitmap(blob); let ext = { 'image/png': 'png', 'image/jpeg': 'jpeg', 'image/jpg': 'jpeg', 'image/gif': 'gif' }[blob.type], data = new Uint8Array(await blob.arrayBuffer());
+  if (!ext || ext === 'jpeg' && turned(data)) { const c = el('canvas', { width: bmp.width, height: bmp.height }); c.getContext('2d').drawImage(bmp, 0, 0); ext = ext || 'png';
+    data = new Uint8Array(await (await new Promise(k => c.toBlob(k, 'image/' + ext, .97))).arrayBuffer()); }
+  return { ext, data, w: bmp.width, h: bmp.height };
+}
+const phaseRows = x => { const p = x.draftMs || 0, c = x.checkMs || 0; return p || c ? [...(p ? [['Draft preparation', span(p)]] : []), ['Final writing', span(x.durationMs - p - c)], ...(c ? [['Error check', span(c)]] : [])] : []; };
+async function buildDocx(x) {
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/', decl = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const run = (t, pr = '') => `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}` + xml(t).split('\t').map(z => `<w:t xml:space="preserve">${z}</w:t>`).join('<w:tab/>') + '</w:r>';
+  const p = (t, style, pr) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}${t ? run(t, pr) : ''}</w:p>`;
+  const body = t => t.split('\n').map(l => p(l, 'Writing')).join('');
+  const bad = x.validity === 'INVALID', rows = [["Writer's name", x.name], ['Task title', x.title || 'Untitled task'], ['Submission status', x.validity || 'No minimum set', x.validity ? `<w:b/><w:color w:val="${bad ? 'B42318' : '17713C'}"/>` : ''], ['Submission method', method(x)], ['Started', stamp(x.startedAt)], ['Submitted', stamp(x.submittedAt)], ['Allocated duration', span(x.durationMs)], ...phaseRows(x), ...(x.resets ? [['Timer resets', String(x.resets)]] : []), ['Actual time spent', span(x.writingMs)], ['Final word count', nw(x.wordCount ?? countWords(x.text))], ['Minimum required', x.minWords ? nw(x.minWords) : 'Not set']];
+  if (bad) rows.push(['Missing words', nw(x.missingWords)]);
+  const cell = (w, inner, fill) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr>${inner}</w:tc>`;
+  const b = k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="D9DDE3"/>`;
+  const table = `<w:tbl><w:tblPr><w:tblW w:w="9026" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(b).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2900"/><w:gridCol w:w="6126"/></w:tblGrid>${rows.map(([k, v, pr]) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(2900, p(k, 'Cell', '<w:b/>'), 'F5F6F8')}${cell(6126, p(v, 'Cell', pr))}</w:tr>`).join('')}</w:tbl>`;
+  const media = []; let pics = '';
+  for (const [i, m] of x.images.entries()) {
+    const rec = await imgBlob(m.id); if (!rec) throw new Error('A question image is missing');
+    const g = await docImage(rec), k = Math.min(1, 5731200 / (g.w * 9525), 7600000 / (g.h * 9525)), cx = Math.round(g.w * 9525 * k), cy = Math.round(g.h * 9525 * k), id = i + 1; media.push(g);
+    pics += `<w:p><w:pPr><w:spacing w:before="160" w:after="160"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Image ${id}" descr="Question image ${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="Image ${id}"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="img${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  }
+  const none = t => p(t, 'Note'), doc = `${decl}<w:document ${W} xmlns:r="${R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${p(x.title || 'Untitled task', 'Title')}${p('Writing submission by ' + x.name, 'Note')}${p('Submission information', 'Heading1')}${table}${p('Original writing question', 'Heading1')}${x.question ? body(x.question) : ''}${pics}${!x.question && !pics ? none('No question was added.') : ''}${p('Final writing', 'Heading1')}${x.text ? body(x.text) : none('Nothing was written.')}${p(x.draftMs ? 'Draft Notes' : 'Scratchpad: PRIVATE NOTES', 'Heading1')}${none('These notes are not part of the answer and are not included in the word count.')}${x.scratch ? body(x.scratch) : none(x.draftMs ? 'No draft notes were written.' : 'The scratchpad was empty.')}<w:sectPr><w:footerReference w:type="default" r:id="foot"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1300" w:left="1440" w:header="700" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const st = (id, name, ppr, rpr) => `<w:style w:type="paragraph" w:styleId="${id}"${id === 'Normal' ? ' w:default="1"' : ''}><w:name w:val="${name}"/>${id === 'Normal' ? '' : '<w:basedOn w:val="Normal"/>'}<w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`, sp = (a, z, l = 264) => `<w:spacing w:before="${a}" w:after="${z}" w:line="${l}" w:lineRule="auto"/>`;
+  const styles = `${decl}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults>${st('Normal', 'Normal', sp(0, 80), '')}${st('Title', 'Title', '<w:keepNext/>' + sp(0, 60, 240), '<w:b/><w:sz w:val="40"/>')}${st('Heading1', 'heading 1', '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="1857B8"/></w:pBdr>' + sp(360, 160, 240) + '<w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="26"/>')}${st('Writing', 'Writing', sp(0, 60, 320), '')}${st('Cell', 'Cell', sp(0, 0, 252), '<w:sz w:val="20"/>')}${st('Note', 'Note', sp(0, 120), '<w:color w:val="59626E"/><w:sz w:val="20"/>')}</w:styles>`;
+  const fld = f => `<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:instrText xml:space="preserve"> ${f} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>`;
+  const foot = `${decl}<w:ftr ${W}><w:p><w:pPr><w:jc w:val="right"/></w:pPr>${run('Page ', '<w:sz w:val="18"/>')}${fld('PAGE')}${run(' of ', '<w:sz w:val="18"/>')}${fld('NUMPAGES')}</w:p></w:ftr>`;
+  return zip([['[Content_Types].xml', `${decl}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${['png', 'jpeg', 'gif'].map(e => `<Default Extension="${e}" ContentType="image/${e}"/>`).join('')}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`],
+    ['_rels/.rels', `${decl}<Relationships xmlns="${P}relationships"><Relationship Id="doc" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`], ['word/document.xml', doc], ['word/styles.xml', styles], ['word/footer1.xml', foot],
+    ['word/_rels/document.xml.rels', `${decl}<Relationships xmlns="${P}relationships"><Relationship Id="styles" Type="${R}/styles" Target="styles.xml"/><Relationship Id="foot" Type="${R}/footer" Target="footer1.xml"/>${media.map((g, i) => `<Relationship Id="img${i + 1}" Type="${R}/image" Target="media/image${i + 1}.${g.ext}"/>`).join('')}</Relationships>`], ...media.map((g, i) => [`word/media/image${i + 1}.${g.ext}`, g.data])]);
+}
+function fileName(x) {
+  const clean = (t, d) => t.normalize('NFC').replace(/[\\/:*?"<>|#%&{}$!'@+`=\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().replace(/[\s_-]+/g, '-').replace(/^[.-]+|[.-]+$/g, '').slice(0, 60) || d;
+  const d = new Date(x.submittedAt), z = n => String(n).padStart(2, '0');
+  return `${clean(x.name, 'Writer')}_${clean(x.title, 'Untitled-Task')}_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}_${x.validity || 'NO-MINIMUM'}.docx`;
+}
+/* A host page may supply its own way to save files through window.FocusSave. */
+async function saveBlob(name, blob) {
+  if (window.FocusSave) return window.FocusSave(name, blob);
+  if (window.top !== window) throw new Error('This page is shown inside another page, which cannot save files. Open it in its own window.');
+  const a = el('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+/* Resolves once the browser has taken the file; throws a readable reason otherwise. */
+const saving = new Map();
+function saveFile(id) { if (!saving.has(id)) saving.set(id, (async () => {
+  const x = await get('archive', id); if (!x) throw new Error('The submission could not be read.');
+  let blob; try { blob = await buildDocx(x); } catch { throw new Error('The Word file could not be created. Your submission is safe in the archive.'); }
+  const name = fileName(x);
+  await saveBlob(name, blob);
+  return name;
+})().finally(() => saving.delete(id))); return saving.get(id); }
+async function exportDone(id) {
+  $('dl').dataset.s = ''; $('dlT').textContent = 'Creating your Word file…'; $('dlF').textContent = ''; $('doneSave').disabled = true;
+  try { const n = await saveFile(id); $('dlT').textContent = 'Your submission has been saved and downloaded successfully.'; $('dlF').textContent = `${n}. No file? Allow downloads for this site in your browser, then press Download again.`; $('doneSave').textContent = 'Download again'; }
+  catch (e) { $('dl').dataset.s = 'bad'; $('dlT').textContent = 'The file was not downloaded.'; $('dlF').textContent = e.message; $('doneSave').textContent = 'Download'; }
+  $('doneSave').disabled = false;
+}
+
+/* ---------- Archive ---------- */
+let records = [];
+/* Before the Submit button existed, every submission was automatic. */
+const method = x => x.submissionMethod || 'AUTOMATIC';
+/* Submissions made before word limits existed have no verdict and are left as they were. */
+const tag = x => el('span', { className: 'tag ' + (x.validity || 'NONE'), textContent: x.validity || 'No minimum' });
+async function openArchive() { if (!go('archive')) return; $('bkMsg').textContent = ''; try { records = await all('archive'); } catch { records = []; banner('The archive could not be read from this browser\'s storage. Reload the page to try again.'); } list(); }
+function list() {
+  const f = $('fFind').value.trim().toLowerCase(), d = $('fSort').value === 'new' ? -1 : 1, cell = (t, c = 'hint') => el('span', { className: c, textContent: t });
+  const r = records.filter(x => `${x.name}\n${x.title || 'Untitled task'}`.toLowerCase().includes(f)).sort((a, b) => d * (a.submittedAt - b.submittedAt));
+  $('list').replaceChildren(...r.map(x => el('li', {}, el('button', { onclick: () => review(x.id) }, el('b', { textContent: x.title || 'Untitled task' }), cell(x.name, ''), cell(stamp(x.submittedAt)), cell(x.minWords ? `${x.wordCount} / ${x.minWords} words` : nw(countWords(x.text))), cell(method(x), 'hint how'), el('span', {}, tag(x))))));
+  $('list').hidden = !r.length; $('empty').hidden = !!r.length; $('emptyB').hidden = !!records.length; $('emptyT').textContent = records.length ? 'No submissions match this search.' : 'No submissions yet. Each finished task appears here automatically.';
+}
+$('fFind').oninput = $('fSort').onchange = list; $('emptyB').onclick = () => openSetup();
+async function review(id) { const x = await get('archive', id).catch(() => null); if (!x) return openArchive(); return showRecord(x); }
+async function showRecord(x, guest = false) {
+  if (!go('review')) return; if (guest) $('nav').hidden = true; $('back').hidden = $('rSave').hidden = $('sDoc').hidden = guest;
+  $('rTitle').textContent = x.title || 'Untitled task'; $('rTag').replaceChildren(tag(x)); $('again').hidden = guest; $('again').onclick = () => writeAgain(x);
+  $('facts').textContent = [x.name, x.minWords ? `${x.wordCount} / ${x.minWords} words` : nw(countWords(x.text)), `${span(x.writingMs)} of ${span(x.durationMs)}`, `submitted ${stamp(x.submittedAt)}`].join(' · ');
+  $('meta').replaceChildren(...[['Writer', x.name], ['Created', stamp(x.createdAt)], ['Started', stamp(x.startedAt)], ['Submitted', stamp(x.submittedAt)], ['Submission method', method(x) + (x.localCopy ? ', from this device' : x.whileClosed ? ', on reopening the app' : '')], ['Status', tag(x)], ['Final word count', nw(x.wordCount ?? countWords(x.text))], ['Required minimum', x.minWords ? nw(x.minWords) : 'Not set'], ['Missing words', x.missingWords ? nw(x.missingWords) : 'None'], ['Maximum', x.maxWords ? nw(x.maxWords) + (x.wordCount > x.maxWords ? `, over by ${x.wordCount - x.maxWords}` : '') : 'Not set'], ['Time allowed', span(x.durationMs)], ...phaseRows(x), ...(x.resets ? [['Timer resets', String(x.resets)]] : []), ['Time spent', span(x.writingMs)], ['Timer', x.mode === 'practice' ? 'Practice' : 'Exam'], ...(x.people ? [['Shared with', x.people.map(q => q.name).join(', ') || 'Nobody joined']] : [])].map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', {}, b))));
+  $('rDl').textContent = ''; $('rSave').onclick = async () => { $('rSave').disabled = true; $('rDl').textContent = 'Creating…'; try { await saveFile(x.id); $('rDl').textContent = 'Downloaded'; } catch (e) { $('rDl').textContent = e.message; } $('rSave').disabled = false; };
+  $('hist').hidden = !x.history?.length; if (x.history?.length) { $('hSel').replaceChildren(...x.history.map((h, i) => el('option', { value: i, textContent: stamp(h.at) }))); $('hSel').value = x.history.length - 1; ($('hSel').onchange = () => $('hText').textContent = x.history[$('hSel').value].text || 'Empty')(); }
+  $('rAlert').hidden = x.validity !== 'INVALID'; $('rAlert').textContent = x.validity !== 'INVALID' ? '' : 'Invalid submission: ' + [x.missingWords && `${nw(x.wordCount)} of the required ${nw(x.minWords)}, short by ${nw(x.missingWords)}`, x.onTime === false && 'writing was changed after time ran out'].filter(Boolean).join('; ') + '.';
+  $('rText').textContent = x.text || 'Nothing was written.'; $('rScratch').textContent = x.scratch || (x.draftMs ? 'No draft notes were written.' : 'The scratchpad was empty.'); $('sDocH').textContent = x.draftMs ? `Draft Notes (${nw(countWords(x.scratch))})` : 'Scratchpad';
+  for (const [b, v] of [['copyText', x.text], ['copyQ', x.question], ['copyS', x.scratch]]) { $(b).hidden = !v; $(b).onclick = () => copy(v, $(b)); }
+  for (const d of document.querySelectorAll('.fold')) d.open = d.id === 'sDoc' && !!x.draftMs; $('v-review').scrollTop = 0; const box = el('div', { className: 'qBody' }); $('rq').replaceChildren(box); await renderQuestion(box, x.question, x.images);
+}
+$('back').onclick = () => openArchive();
+/* The same question and settings as a fresh task. Images are copied, so the archived submission keeps its own. */
+async function writeAgain(x) {
+  if ((D.q.trim() || D.images.length) && !await ask('Replace the task you are preparing?', 'The question and images in New writing will be replaced by this one.', 'Replace')) return;
+  const old = D.images, images = [];
+  try { for (const m of x.images) { const r = await get('images', m.id); if (r) images.push(await store(r.blob, m.name)); } } catch { return banner('The question images could not be copied. Free some storage space, then try again.'); }
+  const mins = Math.round(x.durationMs / MIN), p = Math.round((x.draftMs || 0) / MIN), stdP = ['0', '3', '5', '10'].includes(String(p));
+  D = { ...blank(), name: x.name, title: x.title, q: x.question, images, dur: String(mins), min: String(x.minWords || ''), max: String(x.maxWords || ''), mode: x.mode, early: x.earlyOk !== false, reminders: x.reminders || [10, 5, 1], draft: stdP ? String(p) : 'custom', draftN: stdP ? '' : String(p), check: String(Math.min(3, Math.round((x.checkMs || 0) / MIN))) };
+  banner(''); draft.off = false; draft.touch(); await openSetup(); try { await tx(['images'], 'readwrite', s => old.forEach(m => s('images').delete(m.id))); } catch {}
+}
+async function copy(v, b) {
+  let ok = false; try { await navigator.clipboard.writeText(v); ok = true; } catch { const a = el('textarea', { value: v }); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove(); }
+  const t = b.dataset.t ||= b.textContent; b.textContent = ok ? 'Copied' : 'Copy failed'; clearTimeout(b.tm); b.tm = setTimeout(() => b.textContent = t, 1600);
+}
+$('bannerCopy').onclick = () => copy($('text').value, $('bannerCopy'));
+
+/* ---------- Backup: one file with every submission, its images, timestamps and status ---------- */
+const toB64 = async b => { const u = new Uint8Array(await b.arrayBuffer()); let t = ''; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); };
+$('bkOut').onclick = async () => { $('bkOut').disabled = true; $('bkMsg').textContent = 'Preparing the backup…';
+  try { const recs = await all('archive'); if (!recs.length) throw new Error('There are no submissions to back up yet.');
+    const parts = ['{"app":"focus-writing","version":1,"exportedAt":' + Date.now() + ',"records":' + JSON.stringify(recs) + ',"images":['], ids = [...new Set(recs.flatMap(x => (x.images || []).map(m => m.id)))]; let first = true;
+    for (const id of ids) { const m = await get('images', id); if (!m) continue; parts.push((first ? '' : ',') + JSON.stringify({ id, name: m.name, type: m.blob.type, data: await toB64(m.blob) })); first = false; }
+    const d = new Date(), z = n => String(n).padStart(2, '0'), name = `Focus-Writing-Backup_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.json`;
+    await saveBlob(name, new Blob([...parts, ']}'], { type: 'application/json' })); $('bkMsg').textContent = `Backup of ${recs.length} ${recs.length === 1 ? 'submission' : 'submissions'} saved as ${name}.`;
+  } catch (e) { $('bkMsg').textContent = e.message || 'The backup could not be created.'; } $('bkOut').disabled = false; };
+$('bkIn').onclick = () => $('bkFile').click();
+/* Restoring only adds. A submission that is already here is never changed or replaced. */
+$('bkFile').onchange = async () => { const f = $('bkFile').files[0]; $('bkFile').value = ''; if (!f) return; $('bkMsg').textContent = 'Reading the backup…';
+  try { let b; try { b = JSON.parse(await f.text()); } catch { throw new Error('This file is not a Focus Writing backup.'); }
+    if (b?.app !== 'focus-writing' || !Array.isArray(b.records) || !Array.isArray(b.images)) throw new Error('This file is not a Focus Writing backup.'); if (b.version > 1) throw new Error('This backup comes from a newer version of Focus Writing. Update the app first.');
+    const str = v => typeof v === 'string', good = x => x && str(x.id) && x.id && str(x.name) && str(x.text) && ['startedAt', 'submittedAt', 'durationMs'].every(k => Number.isFinite(x[k])) && (!x.validity || ['VALID', 'INVALID'].includes(x.validity)) && (!x.images || Array.isArray(x.images) && x.images.every(m => str(m?.id)));
+    const recs = b.records.filter(good).map(x => ({ ...x, title: String(x.title ?? ''), question: String(x.question ?? ''), scratch: String(x.scratch ?? ''), images: x.images || [], createdAt: x.createdAt || x.startedAt, writingMs: x.writingMs ?? x.durationMs, history: Array.isArray(x.history) ? x.history.filter(h => str(h?.text) && Number.isFinite(h.at)) : undefined, people: Array.isArray(x.people) ? x.people.filter(p => str(p?.name)) : undefined }));
+    const pics = b.images.filter(m => str(m?.id) && str(m.data) && /^image\/(png|jpe?g|webp|gif)$/.test(m.type)).map(m => ({ id: m.id, name: String(m.name ?? ''), blob: new Blob([Uint8Array.from(atob(m.data), c => c.charCodeAt(0))], { type: m.type }) }));
+    const added = await tx(['archive', 'images'], 'readwrite', (s, done) => { let n = 0; done(0); for (const x of recs) { const q = s('archive').getKey(x.id); q.onsuccess = () => { if (q.result === undefined) { s('archive').add(x); done(++n); } }; } for (const m of pics) { const q = s('images').getKey(m.id); q.onsuccess = () => { if (q.result === undefined) s('images').add(m); }; } }, 'strict');
+    await openArchive(); const had = recs.length - added, bad = b.records.length - recs.length; $('bkMsg').textContent = `${added} added${had ? `, ${had} already here` : ''}${bad ? `, ${bad} unreadable and skipped` : ''}.`;
+  } catch (e) { $('bkMsg').textContent = e.message || 'The backup could not be restored.'; } };
+
+/* ---------- Connection indicator: information only, nothing here depends on being online ---------- */
+const net = () => { const t = navigator.onLine ? 'ONLINE' : 'OFFLINE'; for (const n of document.querySelectorAll('.net')) { n.dataset.s = t; n.textContent = t; } };
+addEventListener('online', net); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator && document.querySelector('link[rel=manifest]')) navigator.serviceWorker.register(document.querySelector('link[rel=manifest]').dataset.sw).catch(() => {});
+
+/* ---------- Settings ---------- */
+const prefs = new Saver('settings', () => ({ ...cfg }), $('setStatus'));
+function pinRow() { $('pinB').textContent = cfg.pin ? 'Remove PIN' : 'Set PIN'; $('sPin').value = ''; $('sPin').placeholder = cfg.pin ? 'Current PIN' : '4 to 8 digits'; $('pinHint').textContent = cfg.pin ? 'On. The reset button appears during exams and asks for it.' : 'Lets a teacher reset or restart an exam in progress.'; }
+$('pinF').onsubmit = e => { e.preventDefault(); const v = $('sPin').value;
+  if (cfg.pin) { if (pinHash(v) !== cfg.pin) { $('pinMsg').textContent = 'That PIN is not correct.'; return $('sPin').select(); } setCfg('pin', ''); $('pinMsg').textContent = 'PIN removed.'; }
+  else { if (!/^\d{4,8}$/.test(v)) { $('pinMsg').textContent = 'Use 4 to 8 digits.'; return $('sPin').focus(); } setCfg('pin', pinHash(v)); $('pinMsg').textContent = 'PIN set. Keep it somewhere safe: it cannot be shown again.'; } pinRow(); };
+function openSettings() { if (!go('settings')) return; pinRow(); $('pinMsg').textContent = ''; $('sName').value = cfg.name; $('sDur').value = cfg.dur; $('sLow').value = cfg.low; $('sSize').value = cfg.size; $('sSound').checked = cfg.sound; $('sVol').value = cfg.vol; $('alarmMsg').textContent = ''; }
+const setCfg = (k, v) => { const old = k === 'dur' ? cfg.last.dur ?? cfg.dur : cfg[k]; cfg[k] = v; if (k === 'dur') delete cfg.last.dur; if (D && k === 'name' && D.name === old) { D.name = v; draft.touch(); } if (D && k === 'dur' && D.dur === String(old)) { D.dur = String(v); draft.touch(); } prefs.touch(); };
+$('sName').oninput = e => setCfg('name', e.target.value);
+for (const [id, k, max] of [['sDur', 'dur', 600], ['sLow', 'low', 60]]) $(id).onchange = e => { const v = Math.min(max, Math.max(k === 'dur' ? 2 : 1, Math.round(+e.target.value) || cfg[k])); e.target.value = v; setCfg(k, v); };
+$('sSize').onchange = e => setCfg('size', +e.target.value); $('sSound').onchange = e => setCfg('sound', e.target.checked); $('sVol').oninput = e => setCfg('vol', +e.target.value);
+$('testAlarm').onclick = async () => { $('alarmMsg').textContent = await alarm(2) ? 'Playing. If you hear nothing, check the device volume.' : 'The browser blocked the sound. Allow audio for this page and try again.'; };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => ({ setup: openSetup, archive: openArchive, settings: openSettings })[b.dataset.go]());
+
+/* ---------- Start-up and recovery ---------- */
+async function boot() {
+  lockedOut = false;
+  try {
+    const [c, d, saved] = await Promise.all([get('kv', 'settings'), get('kv', 'draft'), get('kv', 'active')]); let a = saved;
+    Object.assign(cfg, c); delete cfg.last.cut; delete cfg.last.cutN; D = { ...blank(), ...d }; prefs.off = false;
+    if (a) {
+      try { const m = JSON.parse(localStorage.getItem('focus-writing-last')); if (m?.id === a.id && m.rev > a.rev) a = m; } catch {}
+      if (a.savedAt > now()) wall0 += a.savedAt - now();      // the device clock was turned back
+      S = a; delete S.cutoffMs; if (S.shared && live) { D = null; trap(); return live.resume(); } if (S.shared) S.shared = null;
+      const over = S.submitAt || !S.pausedAt && now() >= deadline();
+      if (over) { finishing = false; go('write'); $('wTitle').textContent = S.title || 'Untitled task'; $('wName').textContent = S.name; $('text').value = S.text; $('scratch').value = S.scratch; words(); panes(); renderQuestion($('qBody'), S.question, S.images); return finalize(true); }
+      
+      D = null; trap(); await openWriting(); sess.touch(); if ($('notice').hidden) warn('Your session was restored. ' + (S?.pausedAt ? 'The timer is still paused.' : 'The timer kept running.')); return;
+    }
+  } catch (e) { D ||= blank(); banner('This browser is blocking storage, so work cannot be saved here. Turn off private browsing or allow site data, then reload before you start.'); }
+  openSetup();
+}
+/* Only one tab may hold the session, so two copies can never overwrite each other. */
+function lostTab() { live?.drop(); lockedOut = true; S = null; sess.off = draft.off = prefs.off = true; for (const d of ['done', 'ask', 'teach', 'full', 'prev']) $(d).open && $(d).close(); go('wait'); }
+const hold = opt => navigator.locks.request('focus-writing-tab', opt, async () => { clearTimeout(waitT); await boot(); return new Promise(() => {}); });
+let waitT;
+const queue = () => { const ac2 = new AbortController(); waitT = setTimeout(() => go('wait'), 700);
+  $('takeOver').onclick = () => { ac2.abort(); setTimeout(() => hold({ steal: true }).catch(lose), 50); }; hold({ signal: ac2.signal }).catch(e => { if (!ac2.signal.aborted) lose(e); }); };
+const lose = () => { lostTab(); queue(); };
+/* What the live-collaboration module may use. In the offline edition the module is absent and none of this runs. */
+if (window.FocusLive) live = window.FocusLive({ $, el, icon, ask, warn, tx, get, go, copy, uid, words, lockState, panes, openWriting, sess, fText, fScratch, banner, hms, trap, archiveOnce, completed, cfg, stamp, tick,
+  get S() { return S; }, set S(v) { S = v; }, setSkew: v => skew = v, base: () => now() - skew, images: f => remoteImages = f,
+  freeze(label) { finishing = true; lockState(); hideRemind(); for (const d of ['ask', 'teach', 'full', 'prev']) $(d).open && $(d).close(); $('submit').disabled = $('fullSubmit').disabled = true; $('clockL').textContent = label; $('clock').className = ''; }, thaw() { finishing = false; lastPaint = ''; $('submit').disabled = $('fullSubmit').disabled = S.earlyOk === false; lockState(); tick(); },
+  after() { S = null; D = blank(); skew = 0; $('status').dataset.s = 'submitted'; $('status').textContent = 'Submitted'; },
+  async ownCopy() { S.shared = null; S.localCopy = true; skew = 0; finishing = false; await finalize(false); } });
+const starts = () => { if (navigator.locks) { try { queue(); } catch { boot(); } } else boot(); };
+if (live?.guest) live.join(); else starts();
+}
+</script>
+</body>
+</html>
